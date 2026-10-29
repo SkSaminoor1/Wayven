@@ -196,3 +196,4 @@ async def test_preview_response_contains_hotel_options_and_per_person_cost(clien
         assert opt["is_demo_data"] is True
         assert opt["is_verified_quote"] is False
         assert "[DEMO]" in opt["name"]
+

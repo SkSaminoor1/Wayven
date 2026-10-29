@@ -13,6 +13,12 @@ import {
   IndianRupee,
   AlertTriangle,
   RotateCcw,
+  Users,
+  BedDouble,
+  Sliders,
+  Map as MapIcon,
+  Mountain,
+  SlidersHorizontal,
 } from "lucide-react";
 import { VehicleSelector } from "@/components/planner/VehicleSelector";
 import { PaceSelector } from "@/components/planner/PaceSelector";
@@ -20,8 +26,11 @@ import { AdvisoryBanner } from "@/components/planner/AdvisoryBanner";
 import { DaySplitTimeline } from "@/components/planner/DaySplitTimeline";
 import { CostSummaryCard } from "@/components/planner/CostSummaryCard";
 import { ChecklistDrawer } from "@/components/planner/ChecklistDrawer";
+import { SchematicRouteVisualizer } from "@/components/planner/SchematicRouteVisualizer";
 import { TripMap } from "@/components/map/TripMap";
 import { DemoBadge } from "@/components/shared/DemoBadge";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { planTrip, recalculateTripCost } from "@/lib/api";
 import {
   TripPlanRequest,
@@ -52,6 +61,17 @@ export default function HomePage() {
   const [pace, setPace] = useState<TravelPace>("chill");
   const [travelers, setTravelers] = useState<number>(2);
   const [hotelBudget, setHotelBudget] = useState<number>(3500);
+
+  // Driving Limits
+  const [preferredDailyDistance, setPreferredDailyDistance] = useState<number>(280);
+  const [maxDrivingDuration, setMaxDrivingDuration] = useState<number>(7.0);
+
+  // Route Toggles
+  const [avoidTolls, setAvoidTolls] = useState<boolean>(false);
+  const [preferScenic, setPreferScenic] = useState<boolean>(true);
+
+  // View Mode: Interactive Leaflet Map vs Schematic Route Visualizer
+  const [viewMode, setViewMode] = useState<"map" | "schematic">("map");
 
   const [vehicle, setVehicle] = useState<VehicleProfile>({
     category: "motorcycle",
@@ -85,12 +105,14 @@ export default function HomePage() {
       vehicle: vehicle,
       preferences: {
         pace: pace,
-        avoid_tolls: false,
+        avoid_tolls: avoidTolls,
         avoid_highways: false,
-        prefer_scenic: true,
+        prefer_scenic: preferScenic,
         allow_night_driving: false,
         travelers: travelers,
         hotel_budget: hotelBudget,
+        preferred_daily_distance: preferredDailyDistance,
+        max_driving_duration: maxDrivingDuration,
       },
     };
 
@@ -126,6 +148,7 @@ export default function HomePage() {
         vehicle: planResult.vehicle_profile,
         travelers: travelers,
         selected_hotel_ids: selectedHotelIds,
+        include_tolls: !avoidTolls,
       });
 
       setPlanResult({
@@ -171,7 +194,7 @@ export default function HomePage() {
           <div className="flex flex-wrap items-center gap-2">
             <DemoBadge label="Zero-Spend Mock Engine" />
             <span className="text-xs font-semibold text-stone-500">
-              Tailored for Indian Highway Conditions
+              Tailored for Indian Highway &amp; Motorcycle Realities
             </span>
           </div>
 
@@ -183,9 +206,9 @@ export default function HomePage() {
               </span>
             </h1>
             <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
-              Plan intelligent highway road trips across India with motorcycle expressway
-              guardrails, ghat section speeds, Bandipur wildlife night curfew alerts, and curated
-              transit staging stays.
+              Plan intelligent road trips across Indian highway networks with automated 2-wheeler
+              expressway detours, Bandipur night wildlife curfews, ghat section fatigue curves,
+              COCO fuel pit-stops, and verified staging halts.
             </p>
           </div>
 
@@ -200,7 +223,7 @@ export default function HomePage() {
                 onClick={() => handleSelectPreset("mumbai", "goa", "motorcycle")}
                 className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-stone-300 hover:border-orange-500 hover:bg-orange-50/40 transition-colors shadow-2xs flex items-center gap-1.5"
               >
-                <span>🌊 Mumbai &rarr; Goa (NH-66 ADV)</span>
+                <span>🌊 Mumbai &rarr; Goa (NH-66 Coastal ADV)</span>
               </button>
 
               <button
@@ -208,7 +231,7 @@ export default function HomePage() {
                 onClick={() => handleSelectPreset("delhi", "manali", "motorcycle")}
                 className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-stone-300 hover:border-orange-500 hover:bg-orange-50/40 transition-colors shadow-2xs flex items-center gap-1.5"
               >
-                <span>🏔️ Delhi &rarr; Manali (Himalayan)</span>
+                <span>🏔️ Delhi &rarr; Manali (Himalayan Trail)</span>
               </button>
 
               <button
@@ -285,7 +308,7 @@ export default function HomePage() {
               <div>
                 <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1 flex items-center gap-1">
                   <Calendar className="w-3.5 h-3.5 text-orange-600" />
-                  <span>Start Date</span>
+                  <span>Departure Date</span>
                 </label>
                 <input
                   type="date"
@@ -295,26 +318,31 @@ export default function HomePage() {
                 />
               </div>
 
+              {/* Passengers & Hotel Budget */}
               <div className="grid grid-cols-2 gap-2 pt-1">
                 <div>
-                  <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
-                    Travelers
+                  <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1 flex items-center gap-1">
+                    <Users className="w-3 h-3 text-stone-500" />
+                    <span>Travelers</span>
                   </label>
                   <select
                     value={travelers}
                     onChange={(e) => setTravelers(parseInt(e.target.value) || 1)}
                     className="w-full bg-stone-50 border border-stone-300 rounded-xl p-2 text-stone-800 text-xs font-semibold focus:ring-2 focus:ring-orange-500"
                   >
-                    <option value={1}>1 Solo (1 Room)</option>
+                    <option value={1}>1 Solo Rider/Driver (1 Room)</option>
                     <option value={2}>2 Travelers (1 Room)</option>
                     <option value={3}>3 Travelers (2 Rooms)</option>
                     <option value={4}>4 Travelers (2 Rooms)</option>
+                    <option value={5}>5 Travelers (3 Rooms)</option>
+                    <option value={6}>6 Travelers (3 Rooms)</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
-                    Max Room Budget
+                  <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1 flex items-center gap-1">
+                    <BedDouble className="w-3 h-3 text-stone-500" />
+                    <span>Max Room Budget</span>
                   </label>
                   <select
                     value={hotelBudget}
@@ -324,6 +352,7 @@ export default function HomePage() {
                     <option value={1800}>₹1,800 (Budget Transit)</option>
                     <option value={3500}>₹3,500 (Midscale Inn)</option>
                     <option value={5500}>₹5,500 (Premium Resort)</option>
+                    <option value={8000}>₹8,000+ (Luxury Gateway)</option>
                   </select>
                 </div>
               </div>
@@ -334,9 +363,72 @@ export default function HomePage() {
               <VehicleSelector value={vehicle} onChange={setVehicle} />
             </div>
 
-            {/* Pace Selector */}
-            <div className="pt-2 border-t border-stone-100">
+            {/* Driving Limits & Pace */}
+            <div className="pt-2 border-t border-stone-100 space-y-3">
               <PaceSelector value={pace} category={vehicle.category} onChange={setPace} />
+
+              <div className="p-3 bg-stone-50 rounded-xl border border-stone-200/80 space-y-3">
+                <div className="flex items-center justify-between text-xs font-bold text-stone-800">
+                  <span className="flex items-center gap-1.5">
+                    <SlidersHorizontal className="w-3.5 h-3.5 text-orange-600" />
+                    <span>Driving Limits &amp; Constraints</span>
+                  </span>
+                </div>
+
+                <div className="space-y-1">
+                  <div className="flex justify-between text-xs text-stone-600">
+                    <span>Target Daily Distance:</span>
+                    <span className="font-bold text-stone-900">{preferredDailyDistance} km</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="150"
+                    max="650"
+                    step="25"
+                    value={preferredDailyDistance}
+                    onChange={(e) => setPreferredDailyDistance(parseInt(e.target.value) || 280)}
+                    className="w-full accent-orange-600 cursor-pointer"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <div className="flex justify-between text-xs text-stone-600">
+                    <span>Max Daily Driving Time:</span>
+                    <span className="font-bold text-stone-900">{maxDrivingDuration} hours</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="4"
+                    max="12"
+                    step="0.5"
+                    value={maxDrivingDuration}
+                    onChange={(e) => setMaxDrivingDuration(parseFloat(e.target.value) || 7.0)}
+                    className="w-full accent-orange-600 cursor-pointer"
+                  />
+                </div>
+
+                <div className="flex items-center justify-between pt-1 text-xs">
+                  <label className="flex items-center gap-2 cursor-pointer select-none text-stone-700">
+                    <input
+                      type="checkbox"
+                      checked={avoidTolls}
+                      onChange={(e) => setAvoidTolls(e.target.checked)}
+                      className="rounded text-orange-600 focus:ring-orange-500"
+                    />
+                    <span>Avoid FASTag Tolls</span>
+                  </label>
+
+                  <label className="flex items-center gap-2 cursor-pointer select-none text-stone-700">
+                    <input
+                      type="checkbox"
+                      checked={preferScenic}
+                      onChange={(e) => setPreferScenic(e.target.checked)}
+                      className="rounded text-orange-600 focus:ring-orange-500"
+                    />
+                    <span>Prefer Scenic Roads</span>
+                  </label>
+                </div>
+              </div>
             </div>
 
             {/* Submit Action */}
@@ -344,7 +436,7 @@ export default function HomePage() {
               type="button"
               disabled={isLoading}
               onClick={() => handlePlanTrip()}
-              className="w-full py-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md shadow-orange-600/25 transition-all disabled:opacity-50"
+              className="w-full py-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md shadow-orange-600/25 transition-all disabled:opacity-50 cursor-pointer"
             >
               {isLoading ? (
                 <>
@@ -363,14 +455,53 @@ export default function HomePage() {
 
           {/* Right Column: Interactive Results (7 cols) */}
           <div className="lg:col-span-7 space-y-6">
+            {/* Error State */}
             {errorMsg && (
-              <div className="p-4 bg-red-50 border border-red-200 rounded-xl text-red-800 text-sm flex items-center gap-3">
-                <AlertTriangle className="w-5 h-5 text-red-600 shrink-0" />
-                <span>{errorMsg}</span>
+              <div className="p-4 bg-red-50 border border-red-200 rounded-2xl text-red-950 text-xs sm:text-sm space-y-2">
+                <div className="flex items-center gap-2 font-bold text-red-800">
+                  <AlertTriangle className="w-4 h-4 text-red-600 shrink-0" />
+                  <span>Trip Planning Constraint Notice</span>
+                </div>
+                <p className="leading-relaxed opacity-95">{errorMsg}</p>
+                <div className="pt-1">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      setMaxDrivingDuration(7.5);
+                      setPreferredDailyDistance(320);
+                      handlePlanTrip();
+                    }}
+                    className="h-7 text-xs bg-white text-stone-800"
+                  >
+                    Reset to Recommended Highway Limits
+                  </Button>
+                </div>
               </div>
             )}
 
-            {planResult && (
+            {/* Loading State */}
+            {isLoading && (
+              <div className="bg-white p-8 rounded-2xl border border-stone-200 shadow-sm space-y-6 text-center animate-pulse">
+                <div className="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center mx-auto">
+                  <Compass className="w-6 h-6 animate-spin-slow" />
+                </div>
+                <div className="space-y-2 max-w-md mx-auto">
+                  <h3 className="font-extrabold text-base text-stone-900">
+                    Computing Indian Highway Itinerary...
+                  </h3>
+                  <p className="text-xs text-stone-500">
+                    Applying 2-wheeler expressway prohibitions, evaluating transit stopover towns,
+                    and ranking secure parking stays.
+                  </p>
+                </div>
+                <div className="h-4 bg-stone-100 rounded-full w-3/4 mx-auto" />
+                <div className="h-28 bg-stone-50 rounded-xl" />
+              </div>
+            )}
+
+            {/* Result State */}
+            {!isLoading && planResult && (
               <>
                 {/* Result Header Card */}
                 <div className="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm space-y-3">
@@ -421,32 +552,79 @@ export default function HomePage() {
                     </div>
 
                     <div className="p-2.5 bg-stone-50 rounded-xl border border-stone-200/60">
-                      <span className="text-stone-500 block text-[10px] font-semibold">EST. FUEL BURN</span>
-                      <span className="font-extrabold text-stone-900 text-sm">
-                        ~{planResult.cost_breakdown.fuel_quantity} L / kWh
+                      <span className="text-stone-500 block text-[10px] font-semibold">PER PERSON</span>
+                      <span className="font-extrabold text-emerald-700 text-sm">
+                        {formatCurrencyINR(planResult.cost_breakdown.cost_per_person_inr || planResult.cost_breakdown.total_inr)}
                       </span>
                     </div>
                   </div>
                 </div>
 
-                {/* Interactive Leaflet Map */}
-                <TripMap
-                  polyline={planResult.full_route_polyline}
-                  origin={planResult.origin}
-                  destination={planResult.destination}
-                  stagingStops={planResult.days
-                    .filter((d) => d.overnight_stay)
-                    .map((d) => ({
-                      lat: d.overnight_stay!.location.lat,
-                      lng: d.overnight_stay!.location.lng,
-                      name: d.overnight_stay!.city,
-                    }))}
-                />
+                {/* View Switcher: Interactive Map vs Schematic Milestones */}
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-1 p-1 bg-stone-100 rounded-xl border border-stone-200">
+                      <button
+                        type="button"
+                        onClick={() => setViewMode("map")}
+                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                          viewMode === "map"
+                            ? "bg-white text-stone-900 shadow-2xs border border-stone-200"
+                            : "text-stone-600 hover:text-stone-900"
+                        }`}
+                      >
+                        <MapIcon className="w-3.5 h-3.5 text-orange-600" />
+                        <span>Interactive Leaflet Map</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => setViewMode("schematic")}
+                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                          viewMode === "schematic"
+                            ? "bg-white text-stone-900 shadow-2xs border border-stone-200"
+                            : "text-stone-600 hover:text-stone-900"
+                        }`}
+                      >
+                        <Mountain className="w-3.5 h-3.5 text-orange-600" />
+                        <span>Schematic Route Progression</span>
+                      </button>
+                    </div>
+
+                    <span className="text-[10px] text-stone-500 font-semibold hidden sm:inline">
+                      100% Zero-Spend Visualization
+                    </span>
+                  </div>
+
+                  {viewMode === "map" ? (
+                    <TripMap
+                      polyline={planResult.full_route_polyline}
+                      origin={planResult.origin}
+                      destination={planResult.destination}
+                      stagingStops={planResult.days
+                        .filter((d) => d.overnight_stay)
+                        .map((d) => ({
+                          lat: d.overnight_stay!.location.lat,
+                          lng: d.overnight_stay!.location.lng,
+                          name: d.overnight_stay!.city,
+                        }))}
+                    />
+                  ) : (
+                    <SchematicRouteVisualizer
+                      days={planResult.days}
+                      originName={planResult.origin.name || "Origin"}
+                      destinationName={planResult.destination.name || "Destination"}
+                      totalDistanceKm={planResult.total_distance_km}
+                      totalDurationHours={planResult.total_duration_hours}
+                      category={planResult.vehicle_profile.category}
+                    />
+                  )}
+                </div>
 
                 {/* Highway Advisories & Expressway Restrictions */}
                 <AdvisoryBanner advisories={planResult.vehicle_advisories} />
 
-                {/* Day-by-Day Timeline */}
+                {/* Day-by-Day Timeline with Interactive Hotel Switching */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <h3 className="font-extrabold text-base text-stone-900">
@@ -473,6 +651,24 @@ export default function HomePage() {
                 {/* Packing Checklist */}
                 <ChecklistDrawer categories={planResult.packing_checklist} />
               </>
+            )}
+
+            {/* Empty State */}
+            {!isLoading && !planResult && !errorMsg && (
+              <div className="bg-white p-8 rounded-2xl border border-stone-200 shadow-sm text-center space-y-4">
+                <div className="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center mx-auto">
+                  <Compass className="w-6 h-6" />
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-extrabold text-base text-stone-900">
+                    Ready to Plan Your Indian Highway Road Trip
+                  </h3>
+                  <p className="text-xs text-stone-500 max-w-sm mx-auto">
+                    Choose your origin, destination, and vehicle type on the left to calculate an
+                    optimized route with verified transit staging stays.
+                  </p>
+                </div>
+              </div>
             )}
           </div>
         </div>
@@ -531,4 +727,3 @@ export default function HomePage() {
     </div>
   );
 }
-
