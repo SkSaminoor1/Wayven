@@ -3,24 +3,65 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from app.core.database import get_db
 from app.core.config import settings
-from app.schemas.trip import TripPlanRequest, TripPlanResponse
+from app.schemas.trip import (
+    TripPlanRequest,
+    TripPlanResponse,
+    TripPreviewRequest,
+    TripPreviewResponse,
+)
 from app.providers.route_mock import MockRouteProvider
-from app.providers.route_google import GoogleMapsRouteProvider
+from app.providers.route_google import GoogleRoutesProvider
 from app.providers.hotel_mock import MockHotelProvider
 from app.engine.planner import TripPlanner
 from app.models.trip import Trip, ItineraryDayModel, WaypointStopModel, StagingHotelModel, TripCostModel
 
 router = APIRouter()
 
-# Select route provider based on environment settings
+
 def get_route_provider():
-    if settings.USE_LIVE_PROVIDERS and settings.GOOGLE_MAPS_API_KEY:
-        return GoogleMapsRouteProvider()
+    """
+    Selects route provider.
+    Defaults to MockRouteProvider (100% zero-spend mock mode).
+    Selects GoogleRoutesProvider only if USE_LIVE_PROVIDERS=true and an API key is configured.
+    """
+    if settings.USE_LIVE_PROVIDERS and (settings.GOOGLE_ROUTES_API_KEY or settings.GOOGLE_MAPS_API_KEY):
+        return GoogleRoutesProvider()
     return MockRouteProvider()
 
 
 def get_hotel_provider():
     return MockHotelProvider()
+
+
+@router.post(
+    "/preview",
+    response_model=TripPreviewResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Preview Road-Trip Itinerary with Candidate Staging Ranking",
+    description="""
+    Calculate an India-first road trip preview without persisting to the database.
+    
+    ### Key Features:
+    - **Feasibility Validation**: Validates origin/destination within India ($6.0^\\circ\\text{N}-37.5^\\circ\\text{N}$, $68.0^\\circ\\text{E}-97.5^\\circ\\text{E}$) and validates that driving limits are realistically achievable.
+    - **Candidate Staging Towns**: Identifies and ranks transit towns along the corridor based on driving feasibility, detour distance, hotel budget affordability, and vehicle infrastructure (gated parking, EV chargers, bike facilities).
+    - **India-First Highway Rules**: Enforces motorcycle bans on designated access-controlled expressways (NE-4, Samruddhi, Bengaluru-Mysuru) and alerts for Ghat descents and Bandipur night wildlife curfews.
+    - **Zero API Spend**: Operates deterministically without external credentials in mock mode.
+    - **Strict Demo Stay Disclosure**: All hotel records are explicitly labeled with simulated demo tags.
+    """,
+    responses={
+        200: {
+            "description": "Feasible road trip itinerary generated with daily segments and candidate stop rankings."
+        },
+        422: {
+            "description": "Infeasible constraints or invalid geographic coordinates (outside India or impossible driving limits)."
+        },
+    },
+)
+async def preview_road_trip(request: TripPreviewRequest):
+    route_prov = get_route_provider()
+    hotel_prov = get_hotel_provider()
+    planner = TripPlanner(route_provider=route_prov, hotel_provider=hotel_prov)
+    return await planner.preview_trip(request)
 
 
 @router.post("/plan", response_model=TripPlanResponse, status_code=status.HTTP_201_CREATED)
@@ -29,7 +70,7 @@ async def plan_road_trip(
     db: AsyncSession = Depends(get_db),
 ):
     """
-    Plan an India-first road trip for cars or motorcycles.
+    Plan and persist an India-first road trip for cars or motorcycles.
     - Rule-based route analysis and vehicle restriction checks (e.g. expressway bans for bikes).
     - Multi-day fatigue & daylight splitting with staging stops.
     - Fuel pit-stops & hydration dhaba recommendations.
@@ -132,8 +173,7 @@ async def plan_road_trip(
         )
         db.add(db_cost)
         await db.commit()
-    except Exception as e:
-        # Logging DB failure but returning plan to guarantee high reliability
+    except Exception:
         await db.rollback()
 
     return plan_response
@@ -163,4 +203,3 @@ async def get_saved_trip(
         "route_provider": trip.route_provider,
         "is_simulated": trip.is_simulated,
     }
-

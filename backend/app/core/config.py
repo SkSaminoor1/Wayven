@@ -11,8 +11,9 @@ class Settings(BaseSettings):
     MOCK_MODE: bool = True
     USE_LIVE_PROVIDERS: bool = False
     
-    # Optional Live APIs
+    # Optional Live APIs (Disabled by default, zero spend guaranteed)
     GOOGLE_MAPS_API_KEY: Optional[str] = None
+    GOOGLE_ROUTES_API_KEY: Optional[str] = None
     
     # Database URL: Defaults to local SQLite async for zero friction; accepts Postgres in prod
     DATABASE_URL: str = "sqlite+aiosqlite:///./wayven.db"
