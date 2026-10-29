@@ -1,8 +1,9 @@
 import json
+import math
 from pathlib import Path
 from typing import List, Optional
 from app.schemas.common import GeoPoint
-from app.schemas.hotel import HotelStay
+from app.schemas.hotel import HotelStay, HotelTier, QuoteType
 from app.providers.base import IHotelProvider
 from app.providers.route_mock import haversine_km
 
@@ -22,49 +23,90 @@ class MockHotelProvider(IHotelProvider):
         except Exception:
             return []
 
+    async def get_hotel_by_id(self, hotel_id: str) -> Optional[HotelStay]:
+        for h in self._hotels:
+            if h.id == hotel_id:
+                return h
+        return None
+
     async def search_transit_hotels(
         self,
         location: GeoPoint,
-        radius_km: float = 60.0,
+        radius_km: float = 55.0,
         vehicle_type: str = "car",
+        min_budget_inr: Optional[float] = None,
+        max_budget_inr: Optional[float] = None,
+        travelers: int = 1,
     ) -> List[HotelStay]:
-        # 1. Look for seeded hotels within radius
-        matches: List[HotelStay] = []
+        """
+        Search curated demo transit hotels with optional budget filtering and room allocation.
+        """
+        # Calculate rooms needed: 2 adults per room standard
+        rooms_needed = max(1, math.ceil(max(1, travelers) / 2))
+
+        # 1. Match hotels within proximity
+        nearby: List[HotelStay] = []
         for h in self._hotels:
             dist = haversine_km(location.lat, location.lng, h.location.lat, h.location.lng)
             if dist <= radius_km:
-                matches.append(h)
+                hotel_copy = h.model_copy()
+                hotel_copy.rooms_allocated = rooms_needed
+                nearby.append(hotel_copy)
 
-        if matches:
-            return matches
-
-        # 2. If no seeded hotel in immediate vicinity, find the closest one
-        if self._hotels:
-            closest = min(
+        # 2. If none in radius, grab closest hubs
+        if not nearby and self._hotels:
+            sorted_by_dist = sorted(
                 self._hotels,
                 key=lambda h: haversine_km(location.lat, location.lng, h.location.lat, h.location.lng),
             )
-            dist_to_closest = haversine_km(location.lat, location.lng, closest.location.lat, closest.location.lng)
-            if dist_to_closest < 120.0:
-                return [closest]
+            for h in sorted_by_dist[:3]:
+                if haversine_km(location.lat, location.lng, h.location.lat, h.location.lng) < 130.0:
+                    hotel_copy = h.model_copy()
+                    hotel_copy.rooms_allocated = rooms_needed
+                    nearby.append(hotel_copy)
 
-        # 3. Dynamic simulated staging stay for arbitrary transit town
-        town_name = location.name or f"Transit Halt ({location.lat:.2f}, {location.lng:.2f})"
-        synth_hotel = HotelStay(
-            id=f"demo-stay-{abs(hash((location.lat, location.lng))) % 100000}",
-            name=f"{town_name} Highway Residency [DEMO]",
-            city=town_name,
-            location=location,
-            rating=4.2,
-            star_category=3,
-            estimated_price_inr=2400.0,
-            price_label="Demo Staging Rate / Night",
-            has_secured_parking=True,
-            has_ev_charging=False,
-            is_bike_friendly=True,
-            amenities=["Gated Parking", "Rider Hot Water", "24hr Reception", "Dhaba Adjacent"],
-            is_demo_data=True,
-            disclaimer="DEMO DATA: Simulated transit accommodation for staging schedule. Never booked live.",
+        # 3. Dynamic simulated staging stay for arbitrary transit coordinate
+        if not nearby:
+            town_name = location.name or f"Transit Halt ({location.lat:.2f}N, {location.lng:.2f}E)"
+            synth_hotel = HotelStay(
+                id=f"demo-stay-{abs(hash((location.lat, location.lng))) % 100000}",
+                name=f"{town_name} Highway Residency [DEMO]",
+                city=town_name,
+                location=location,
+                tier=HotelTier.MIDSCALE,
+                rating=4.2,
+                star_category=3,
+                estimated_price_inr=2400.0,
+                price_label="Demo Staging Rate / Room / Night",
+                quote_type=QuoteType.ESTIMATED_DEMO,
+                is_verified_quote=False,
+                has_secured_parking=True,
+                has_ev_charging=False,
+                is_bike_friendly=True,
+                rooms_allocated=rooms_needed,
+                amenities=["Gated Parking", "Rider Hot Water", "24hr Reception", "Dhaba Adjacent"],
+                is_demo_data=True,
+                disclaimer="DEMO DATA • DEMO ONLY: Illustrative hotel record for staging simulation. Never a live booking.",
+            )
+            nearby.append(synth_hotel)
+
+        # 4. Apply budget filters if provided
+        filtered = nearby
+        if min_budget_inr is not None:
+            filtered = [h for h in filtered if h.estimated_price_inr >= min_budget_inr]
+        if max_budget_inr is not None:
+            filtered = [h for h in filtered if h.estimated_price_inr <= max_budget_inr]
+
+        # If budget filters were too strict and returned 0, return all nearby sorted by price so user can see closest alternatives
+        if not filtered and nearby:
+            nearby.sort(key=lambda h: h.estimated_price_inr)
+            return nearby
+
+        # Sort by distance & rating
+        filtered.sort(
+            key=lambda h: (
+                haversine_km(location.lat, location.lng, h.location.lat, h.location.lng),
+                -h.rating,
+            )
         )
-        return [synth_hotel]
-
+        return filtered

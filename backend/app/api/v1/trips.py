@@ -8,11 +8,14 @@ from app.schemas.trip import (
     TripPlanResponse,
     TripPreviewRequest,
     TripPreviewResponse,
+    RecalculateCostRequest,
+    CostBreakdown,
 )
 from app.providers.route_mock import MockRouteProvider
 from app.providers.route_google import GoogleRoutesProvider
 from app.providers.hotel_mock import MockHotelProvider
 from app.engine.planner import TripPlanner
+from app.engine.cost_estimator import CostEstimator
 from app.models.trip import Trip, ItineraryDayModel, WaypointStopModel, StagingHotelModel, TripCostModel
 
 router = APIRouter()
@@ -31,6 +34,38 @@ def get_route_provider():
 
 def get_hotel_provider():
     return MockHotelProvider()
+
+
+@router.post(
+    "/recalculate-cost",
+    response_model=CostBreakdown,
+    status_code=status.HTTP_200_OK,
+    summary="Recalculate Trip Budget & Per-Person Cost Upon Selection Changes",
+    description="""
+    Instantly recalculates the cost breakdown when travelers, vehicle efficiency, fuel rates,
+    optional tolls, optional food budget, or hotel selections change per stopover night.
+    Separates estimated simulations from verified quotes.
+    """,
+)
+async def recalculate_trip_cost(request: RecalculateCostRequest):
+    hotel_prov = get_hotel_provider()
+
+    # Resolve selected hotels by ID
+    selected_hotels = []
+    for hid in request.selected_hotel_ids:
+        stay = await hotel_prov.get_hotel_by_id(hid)
+        selected_hotels.append(stay)
+
+    return CostEstimator.calculate_trip_cost(
+        total_distance_km=request.total_distance_km,
+        total_days=request.total_days,
+        vehicle=request.vehicle,
+        staging_hotels=selected_hotels,
+        travelers=request.travelers,
+        include_tolls=request.include_tolls,
+        include_food=request.include_food,
+        daily_food_rate_per_person=request.daily_food_budget_per_person_inr,
+    )
 
 
 @router.post(

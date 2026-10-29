@@ -1,15 +1,20 @@
 import React from "react";
-import { Calendar, Clock, MapPin, Fuel, Utensils, Flag } from "lucide-react";
-import { ItineraryDay, VehicleCategory } from "@/lib/types";
+import { Calendar, Clock, MapPin, Fuel, Utensils, Flag, Building } from "lucide-react";
+import { ItineraryDay, VehicleCategory, HotelStay } from "@/lib/types";
 import { formatKm, formatDuration } from "@/lib/utils";
 import { HotelCard } from "./HotelCard";
 
 interface DaySplitTimelineProps {
   days: ItineraryDay[];
   category: VehicleCategory;
+  onSelectHotel?: (dayNumber: number, hotel: HotelStay) => void;
 }
 
-export const DaySplitTimeline: React.FC<DaySplitTimelineProps> = ({ days, category }) => {
+export const DaySplitTimeline: React.FC<DaySplitTimelineProps> = ({
+  days,
+  category,
+  onSelectHotel,
+}) => {
   return (
     <div className="space-y-6">
       {days.map((day) => {
@@ -63,7 +68,7 @@ export const DaySplitTimeline: React.FC<DaySplitTimelineProps> = ({ days, catego
                     return (
                       <div
                         key={stop.stop_order}
-                        className="bg-white p-3 rounded-xl border border-stone-200 flex items-start gap-3 shadow-xs"
+                        className="bg-white p-3 rounded-xl border border-stone-200 flex items-start gap-3 shadow-2xs"
                       >
                         <div
                           className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
@@ -90,14 +95,48 @@ export const DaySplitTimeline: React.FC<DaySplitTimelineProps> = ({ days, catego
               </div>
             )}
 
-            {/* Overnight Staging Stay if present */}
+            {/* Overnight Staging Stay */}
             {day.overnight_stay ? (
-              <div className="space-y-2 pt-2">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-stone-500 flex items-center gap-1.5">
-                  <Flag className="w-3.5 h-3.5 text-orange-600" />
-                  <span>Staging Night Halt Accommodation</span>
+              <div className="space-y-3 pt-2">
+                <div className="flex items-center justify-between">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-stone-500 flex items-center gap-1.5">
+                    <Flag className="w-3.5 h-3.5 text-orange-600" />
+                    <span>Selected Staging Night Accommodation</span>
+                  </div>
+                  {day.available_hotel_options && day.available_hotel_options.length > 1 && (
+                    <span className="text-[10px] font-semibold text-stone-500">
+                      {day.available_hotel_options.length} options available in {day.end_city}
+                    </span>
+                  )}
                 </div>
-                <HotelCard hotel={day.overnight_stay} />
+
+                {/* Primary Selected Stay */}
+                <HotelCard hotel={day.overnight_stay} isSelected={true} />
+
+                {/* Alternative Hotel Options for this stopover town */}
+                {day.available_hotel_options && day.available_hotel_options.length > 1 && (
+                  <div className="space-y-2 pt-2 border-t border-stone-200/60">
+                    <div className="text-[11px] font-bold text-stone-700 flex items-center gap-1.5">
+                      <Building className="w-3.5 h-3.5 text-stone-500" />
+                      <span>Switch Staging Hotel in {day.end_city} (Budget / Midscale / Premium):</span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {day.available_hotel_options.map((opt) => {
+                        const isCurrent = day.overnight_stay?.id === opt.id;
+                        return (
+                          <HotelCard
+                            key={opt.id}
+                            hotel={opt}
+                            isSelected={isCurrent}
+                            compact={true}
+                            onSelect={(selected) => onSelectHotel && onSelectHotel(day.day_number, selected)}
+                          />
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
               </div>
             ) : (
               <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center gap-2 text-xs font-semibold text-emerald-800">
@@ -111,4 +150,3 @@ export const DaySplitTimeline: React.FC<DaySplitTimelineProps> = ({ days, catego
     </div>
   );
 };
-

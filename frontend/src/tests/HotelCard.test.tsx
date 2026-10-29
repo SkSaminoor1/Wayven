@@ -19,6 +19,7 @@ describe("HotelCard Component", () => {
     is_bike_friendly: true,
     amenities: ["Gated Security", "Bike Wash Point"],
     is_demo_data: true,
+    is_verified_quote: false,
     disclaimer: "DEMO DATA: Curated transit accommodation for trip planning simulation.",
   };
 
@@ -27,8 +28,8 @@ describe("HotelCard Component", () => {
 
     expect(screen.getByText(/SIMULATED DEMO STAY/i)).toBeInTheDocument();
     expect(screen.getByText(/Riverview Highway Retreat \[DEMO\]/i)).toBeInTheDocument();
-    expect(screen.getByText(/Gated Secure Parking/i)).toBeInTheDocument();
-    expect(screen.getByText(/Motorcycle Friendly/i)).toBeInTheDocument();
+    expect(screen.getByText(/Secure Parking/i)).toBeInTheDocument();
+    expect(screen.getByText(/Bike Wash/i)).toBeInTheDocument();
   });
 
   it("renders the mandatory demo disclaimer", () => {

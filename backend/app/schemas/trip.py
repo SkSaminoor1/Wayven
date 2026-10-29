@@ -108,9 +108,21 @@ class ItineraryDay(BaseModel):
     polyline: List[List[float]] = Field(default_factory=list)
     pit_stops: List[WaypointStop] = Field(default_factory=list)
     overnight_stay: Optional[HotelStay] = None
+    available_hotel_options: List[HotelStay] = Field(default_factory=list)
     candidate_stops_evaluated: List[CandidateOvernightStop] = Field(default_factory=list)
     advisories: List[AdvisoryItem] = Field(default_factory=list)
     summary: str
+
+
+class RecalculateCostRequest(BaseModel):
+    total_distance_km: float = Field(..., ge=1.0)
+    total_days: int = Field(default=1, ge=1)
+    vehicle: VehicleProfile
+    travelers: int = Field(default=1, ge=1, le=20)
+    selected_hotel_ids: List[str] = Field(default_factory=list, description="IDs of currently selected hotels per staging night")
+    include_tolls: bool = True
+    include_food: bool = True
+    daily_food_budget_per_person_inr: float = Field(default=750.0, ge=0.0)
 
 
 class CostBreakdown(BaseModel):
@@ -119,9 +131,24 @@ class CostBreakdown(BaseModel):
     hotel_inr: float
     food_misc_inr: float
     total_inr: float
+    cost_per_person_inr: float
+    travelers_count: int = Field(default=1, ge=1)
+    rooms_count: int = Field(default=1, ge=1)
     currency: str = "INR"
     fuel_quantity: float = Field(..., description="Estimated litres (or kWh for EV)")
-    disclaimer: str = "Cost estimates are indicative based on current average Indian highway rates."
+    fuel_unit: str = Field(default="litres", description="'litres' or 'kWh'")
+    quote_classification: str = Field(
+        default="ESTIMATIVE_SIMULATION",
+        description="Explicit classification: ESTIMATIVE_SIMULATION vs VERIFIED_QUOTE"
+    )
+    is_verified_quote: bool = Field(
+        default=False,
+        description="Strictly False for demo estimates; never claims live inventory"
+    )
+    disclaimer: str = (
+        "Cost breakdown represents planning estimates based on Indian highway fuel rates, "
+        "FASTag toll matrices, and demo accommodation rates. Live booking rates require verified partner quotes."
+    )
 
 
 class ChecklistCategory(BaseModel):

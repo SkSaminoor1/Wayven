@@ -215,7 +215,15 @@ class TripPlanner:
 
                     chosen_stop = candidate_stops[0]
                     end_city_name = chosen_stop.name
-                    overnight_hotel = chosen_stop.recommended_hotel
+
+                    # Retrieve all available hotel options across budget tiers for this stopover town
+                    available_options = await self.hotel_provider.search_transit_hotels(
+                        location=chosen_stop.location,
+                        radius_km=45.0,
+                        vehicle_type=vehicle.category.value,
+                        travelers=request.travelers,
+                    )
+                    overnight_hotel = chosen_stop.recommended_hotel or (available_options[0] if available_options else None)
                     staging_hotels.append(overnight_hotel)
                     seg_dist = chosen_stop.distance_from_start_km
                     seg_dur = chosen_stop.driving_time_hours
@@ -242,6 +250,7 @@ class TripPlanner:
                         polyline=day_poly,
                         pit_stops=day_pitstops,
                         overnight_stay=overnight_hotel,
+                        available_hotel_options=available_options if not is_last_day else [],
                         candidate_stops_evaluated=candidate_stops[:4],
                         advisories=[],
                         summary=f"Day {day_num}: {request.origin.name if d == 0 else daily_segments[d - 1].end_city} to {end_city_name} ({seg_dist} km, ~{seg_dur} hrs)",
@@ -262,7 +271,8 @@ class TripPlanner:
             total_days=total_days,
             vehicle=vehicle,
             staging_hotels=staging_hotels,
-            avoid_tolls=request.avoid_tolls,
+            travelers=request.travelers,
+            include_tolls=not request.avoid_tolls,
         )
 
         # 7. Packing Checklist

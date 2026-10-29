@@ -186,3 +186,4 @@ class OvernightStopRanker:
             c.overall_rank = i + 1
 
         return candidates
+

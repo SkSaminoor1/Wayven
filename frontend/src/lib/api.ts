@@ -1,4 +1,4 @@
-import { TripPlanRequest, TripPlanResponse, CorridorPreset } from "./types";
+import { TripPlanRequest, TripPlanResponse, CorridorPreset, CostBreakdown, HotelStay, VehicleProfile } from "./types";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
 
@@ -36,3 +36,35 @@ export async function planTrip(request: TripPlanRequest): Promise<TripPlanRespon
   return res.json();
 }
 
+export interface RecalculateCostPayload {
+  total_distance_km: number;
+  total_days: number;
+  vehicle: VehicleProfile;
+  travelers: number;
+  selected_hotel_ids: string[];
+  include_tolls?: boolean;
+  include_food?: boolean;
+  daily_food_budget_per_person_inr?: number;
+}
+
+export async function recalculateTripCost(payload: RecalculateCostPayload): Promise<CostBreakdown> {
+  const res = await fetch(`${API_BASE_URL}/trips/recalculate-cost`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      ...payload,
+      include_tolls: payload.include_tolls ?? true,
+      include_food: payload.include_food ?? true,
+      daily_food_budget_per_person_inr: payload.daily_food_budget_per_person_inr ?? 750.0,
+    }),
+  });
+
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.detail || "Failed to recalculate cost breakdown");
+  }
+
+  return res.json();
+}

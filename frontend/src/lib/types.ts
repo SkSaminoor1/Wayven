@@ -35,6 +35,10 @@ export interface TripPreferences {
   avoid_highways: boolean;
   prefer_scenic: boolean;
   allow_night_driving: boolean;
+  travelers?: number;
+  hotel_budget?: number;
+  preferred_daily_distance?: number;
+  max_driving_duration?: number;
 }
 
 export interface AdvisoryItem {
@@ -50,16 +54,20 @@ export interface HotelStay {
   name: string;
   city: string;
   location: GeoPoint;
+  tier?: 'budget' | 'midscale' | 'premium';
   rating: number;
   star_category: number;
   estimated_price_inr: number;
   price_label: string;
+  quote_type?: string;
+  is_verified_quote: boolean;
   has_secured_parking: boolean;
   has_ev_charging: boolean;
   is_bike_friendly: boolean;
   contact_phone?: string;
   amenities: string[];
   is_demo_data: boolean;
+  rooms_allocated?: number;
   disclaimer: string;
 }
 
@@ -84,6 +92,8 @@ export interface ItineraryDay {
   polyline: [number, number][];
   pit_stops: WaypointStop[];
   overnight_stay?: HotelStay | null;
+  available_hotel_options?: HotelStay[];
+  candidate_stops_evaluated?: any[];
   advisories: AdvisoryItem[];
   summary: string;
 }
@@ -94,8 +104,14 @@ export interface CostBreakdown {
   hotel_inr: number;
   food_misc_inr: number;
   total_inr: number;
+  cost_per_person_inr: number;
+  travelers_count: number;
+  rooms_count: number;
   currency: string;
   fuel_quantity: number;
+  fuel_unit?: string;
+  quote_classification?: string;
+  is_verified_quote: boolean;
   disclaimer: string;
 }
 

@@ -22,13 +22,14 @@ import { CostSummaryCard } from "@/components/planner/CostSummaryCard";
 import { ChecklistDrawer } from "@/components/planner/ChecklistDrawer";
 import { TripMap } from "@/components/map/TripMap";
 import { DemoBadge } from "@/components/shared/DemoBadge";
-import { planTrip } from "@/lib/api";
+import { planTrip, recalculateTripCost } from "@/lib/api";
 import {
   TripPlanRequest,
   TripPlanResponse,
   VehicleProfile,
   TravelPace,
   GeoPoint,
+  HotelStay,
 } from "@/lib/types";
 import { formatKm, formatDuration, formatCurrencyINR } from "@/lib/utils";
 
@@ -49,6 +50,8 @@ export default function HomePage() {
   const [destKey, setDestKey] = useState<string>("goa");
   const [startDate, setStartDate] = useState<string>("2026-11-15");
   const [pace, setPace] = useState<TravelPace>("chill");
+  const [travelers, setTravelers] = useState<number>(2);
+  const [hotelBudget, setHotelBudget] = useState<number>(3500);
 
   const [vehicle, setVehicle] = useState<VehicleProfile>({
     category: "motorcycle",
@@ -86,6 +89,8 @@ export default function HomePage() {
         avoid_highways: false,
         prefer_scenic: true,
         allow_night_driving: false,
+        travelers: travelers,
+        hotel_budget: hotelBudget,
       },
     };
 
@@ -96,6 +101,40 @@ export default function HomePage() {
       setErrorMsg(err.message || "Failed to generate road-trip plan.");
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const handleSelectHotel = async (dayNumber: number, hotel: HotelStay) => {
+    if (!planResult) return;
+
+    // Update selected hotel on that specific day
+    const updatedDays = planResult.days.map((d) => {
+      if (d.day_number === dayNumber) {
+        return { ...d, overnight_stay: hotel };
+      }
+      return d;
+    });
+
+    const selectedHotelIds = updatedDays
+      .filter((d) => d.overnight_stay)
+      .map((d) => d.overnight_stay!.id);
+
+    try {
+      const updatedCost = await recalculateTripCost({
+        total_distance_km: planResult.total_distance_km,
+        total_days: planResult.total_days,
+        vehicle: planResult.vehicle_profile,
+        travelers: travelers,
+        selected_hotel_ids: selectedHotelIds,
+      });
+
+      setPlanResult({
+        ...planResult,
+        days: updatedDays,
+        cost_breakdown: updatedCost,
+      });
+    } catch (err) {
+      console.error("Failed to recalculate cost:", err);
     }
   };
 
@@ -255,6 +294,39 @@ export default function HomePage() {
                   className="w-full bg-stone-50 border border-stone-300 rounded-xl p-2 text-stone-800 text-xs font-semibold focus:ring-2 focus:ring-orange-500"
                 />
               </div>
+
+              <div className="grid grid-cols-2 gap-2 pt-1">
+                <div>
+                  <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
+                    Travelers
+                  </label>
+                  <select
+                    value={travelers}
+                    onChange={(e) => setTravelers(parseInt(e.target.value) || 1)}
+                    className="w-full bg-stone-50 border border-stone-300 rounded-xl p-2 text-stone-800 text-xs font-semibold focus:ring-2 focus:ring-orange-500"
+                  >
+                    <option value={1}>1 Solo (1 Room)</option>
+                    <option value={2}>2 Travelers (1 Room)</option>
+                    <option value={3}>3 Travelers (2 Rooms)</option>
+                    <option value={4}>4 Travelers (2 Rooms)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
+                    Max Room Budget
+                  </label>
+                  <select
+                    value={hotelBudget}
+                    onChange={(e) => setHotelBudget(parseFloat(e.target.value) || 3500)}
+                    className="w-full bg-stone-50 border border-stone-300 rounded-xl p-2 text-stone-800 text-xs font-semibold focus:ring-2 focus:ring-orange-500"
+                  >
+                    <option value={1800}>₹1,800 (Budget Transit)</option>
+                    <option value={3500}>₹3,500 (Midscale Inn)</option>
+                    <option value={5500}>₹5,500 (Premium Resort)</option>
+                  </select>
+                </div>
+              </div>
             </div>
 
             {/* Vehicle Selector */}
@@ -388,6 +460,7 @@ export default function HomePage() {
                   <DaySplitTimeline
                     days={planResult.days}
                     category={planResult.vehicle_profile.category}
+                    onSelectHotel={handleSelectHotel}
                   />
                 </div>
 

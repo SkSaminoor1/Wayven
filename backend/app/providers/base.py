@@ -25,9 +25,17 @@ class IHotelProvider(ABC):
     async def search_transit_hotels(
         self,
         location: GeoPoint,
-        radius_km: float = 35.0,
+        radius_km: float = 45.0,
         vehicle_type: str = "car",
+        min_budget_inr: Optional[float] = None,
+        max_budget_inr: Optional[float] = None,
+        travelers: int = 1,
     ) -> List[HotelStay]:
-        """Search curated staging accommodation along the transit corridor."""
+        """Search curated staging accommodation along the transit corridor with budget and passenger filtering."""
+        pass
+
+    @abstractmethod
+    async def get_hotel_by_id(self, hotel_id: str) -> Optional[HotelStay]:
+        """Retrieve hotel stay details by unique identifier."""
         pass
 
