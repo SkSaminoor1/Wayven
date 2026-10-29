@@ -39,3 +39,4 @@ def test_polyline_splitting_preserves_endpoints():
     assert split[0][0] == mock_polyline[0]
     # Day 2 end matches polyline end
     assert split[1][-1] == mock_polyline[-1]
+

@@ -19,3 +19,4 @@ export const DemoBadge: React.FC<DemoBadgeProps> = ({
     </span>
   );
 };
+

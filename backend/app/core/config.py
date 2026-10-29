@@ -17,12 +17,10 @@ class Settings(BaseSettings):
     # Database URL: Defaults to local SQLite async for zero friction; accepts Postgres in prod
     DATABASE_URL: str = "sqlite+aiosqlite:///./wayven.db"
     
-    # CORS
+    # CORS restricted to the local frontend origin
     ALLOWED_ORIGINS: List[str] = [
         "http://localhost:3000",
         "http://127.0.0.1:3000",
-        "http://localhost:8000",
-        "http://127.0.0.1:8000",
     ]
     
     # Fuel Pricing Defaults for India (INR per Litre / kWh)
@@ -39,3 +37,4 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+

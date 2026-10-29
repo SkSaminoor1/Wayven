@@ -24,3 +24,4 @@ class GeoPoint(BaseModel):
     def is_within_india(self) -> bool:
         """Sanity check for coordinates within Indian territorial and offshore zones."""
         return 6.0 <= self.lat <= 37.5 and 68.0 <= self.lng <= 97.5
+

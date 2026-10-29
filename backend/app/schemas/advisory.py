@@ -26,3 +26,4 @@ class AdvisoryItem(BaseModel):
     title: str
     message: str
     action_item: Optional[str] = None
+

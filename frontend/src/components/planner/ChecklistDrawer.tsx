@@ -65,3 +65,4 @@ export const ChecklistDrawer: React.FC<ChecklistDrawerProps> = ({ categories }) 
     </div>
   );
 };
+

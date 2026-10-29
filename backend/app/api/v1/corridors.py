@@ -20,3 +20,4 @@ async def get_corridor_by_id(corridor_id: str):
         if c.get("id") == corridor_id:
             return c
     raise HTTPException(status_code=404, detail="Corridor not found")
+

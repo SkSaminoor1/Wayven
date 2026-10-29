@@ -94,3 +94,4 @@ class ChecklistGenerator:
         )
 
         return categories
+

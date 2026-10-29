@@ -22,3 +22,4 @@ async def search_transit_hotels(
         radius_km=radius_km,
         vehicle_type=vehicle,
     )
+

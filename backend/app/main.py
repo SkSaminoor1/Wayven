@@ -42,3 +42,4 @@ async def root():
         "health": f"{settings.API_V1_STR}/health",
         "mode": "Zero API Spend Mock Architecture (India-First)",
     }
+

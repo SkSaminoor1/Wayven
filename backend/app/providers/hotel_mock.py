@@ -67,3 +67,4 @@ class MockHotelProvider(IHotelProvider):
             disclaimer="DEMO DATA: Simulated transit accommodation for staging schedule. Never booked live.",
         )
         return [synth_hotel]
+

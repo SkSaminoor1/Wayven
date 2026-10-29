@@ -114,3 +114,4 @@ class GoogleMapsRouteProvider(IRouteProvider):
             coordinates.append([round(lat * 1e-5, 6), round(lng * 1e-5, 6)])
 
         return coordinates
+

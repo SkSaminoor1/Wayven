@@ -36,3 +36,4 @@ describe("HotelCard Component", () => {
     expect(screen.getByText(/Curated transit accommodation for trip planning simulation/i)).toBeInTheDocument();
   });
 });
+

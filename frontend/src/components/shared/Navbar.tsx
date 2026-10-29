@@ -36,6 +36,9 @@ export const Navbar: React.FC = () => {
           <Link href="/#rules" className="hover:text-orange-600 transition-colors">
             Expressway Rules
           </Link>
+          <Link href="/health" className="hover:text-orange-600 transition-colors">
+            System Health
+          </Link>
         </nav>
 
         <div className="flex items-center gap-3">
@@ -49,3 +52,4 @@ export const Navbar: React.FC = () => {
     </header>
   );
 };
+

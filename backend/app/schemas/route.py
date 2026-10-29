@@ -42,3 +42,4 @@ class CorridorSummary(BaseModel):
     pit_stops: List[dict] = Field(default_factory=list)
     advisories: List[dict] = Field(default_factory=list)
     polyline: List[List[float]] = Field(default_factory=list)
+

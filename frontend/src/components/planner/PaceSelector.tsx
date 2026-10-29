@@ -87,3 +87,4 @@ export const PaceSelector: React.FC<PaceSelectorProps> = ({ value, category, onC
     </div>
   );
 };
+

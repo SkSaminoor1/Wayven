@@ -89,3 +89,4 @@ export const CostSummaryCard: React.FC<CostSummaryCardProps> = ({ cost, category
     </div>
   );
 };
+

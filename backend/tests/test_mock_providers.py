@@ -46,3 +46,4 @@ async def test_mock_hotel_provider_returns_demo_flagged_data():
         assert "[DEMO]" in h.name
         assert "DEMO DATA" in h.disclaimer
         assert h.has_secured_parking is True
+

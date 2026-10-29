@@ -58,3 +58,4 @@ class CostEstimator:
             total_inr=total,
             fuel_quantity=fuel_qty,
         )
+

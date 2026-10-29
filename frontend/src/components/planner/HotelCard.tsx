@@ -77,3 +77,4 @@ export const HotelCard: React.FC<HotelCardProps> = ({ hotel }) => {
     </div>
   );
 };
+

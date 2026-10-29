@@ -50,3 +50,4 @@ export const AdvisoryBanner: React.FC<AdvisoryBannerProps> = ({ advisories }) =>
     </div>
   );
 };
+

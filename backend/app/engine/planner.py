@@ -192,3 +192,4 @@ class TripPlanner:
             packing_checklist=packing_checklist,
             full_route_polyline=route_res.full_polyline,
         )
+

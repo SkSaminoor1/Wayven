@@ -62,3 +62,4 @@ async def test_plan_trip_mumbai_goa_motorcycle(client: AsyncClient):
     # Check pit-stops exist in day 1
     day1 = trip["days"][0]
     assert len(day1["pit_stops"]) >= 1
+

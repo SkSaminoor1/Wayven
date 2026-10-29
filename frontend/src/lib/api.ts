@@ -35,3 +35,4 @@ export async function planTrip(request: TripPlanRequest): Promise<TripPlanRespon
 
   return res.json();
 }
+

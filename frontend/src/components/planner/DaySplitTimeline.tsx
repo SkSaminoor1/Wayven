@@ -111,3 +111,4 @@ export const DaySplitTimeline: React.FC<DaySplitTimelineProps> = ({ days, catego
     </div>
   );
 };
+

@@ -30,3 +30,4 @@ class IHotelProvider(ABC):
     ) -> List[HotelStay]:
         """Search curated staging accommodation along the transit corridor."""
         pass
+

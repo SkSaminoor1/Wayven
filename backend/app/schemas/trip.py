@@ -96,3 +96,4 @@ class TripPlanResponse(BaseModel):
     cost_breakdown: CostBreakdown
     packing_checklist: List[ChecklistCategory] = Field(default_factory=list)
     full_route_polyline: List[List[float]] = Field(default_factory=list)
+

@@ -22,3 +22,4 @@ class HotelStay(BaseModel):
         default="DEMO DATA: Verified highway transit stay for itinerary staging simulation. Never booked live.",
         description="Explicit user disclaimer"
     )
+

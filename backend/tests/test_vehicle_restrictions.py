@@ -44,3 +44,4 @@ def test_car_receives_fastag_advisory_not_bike_ban():
     categories = [a.category for a in advisories]
     assert AdvisoryCategory.TOLL_NOTICE in categories
     assert AdvisoryCategory.EXPRESSWAY_BAN not in categories
+

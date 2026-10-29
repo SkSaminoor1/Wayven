@@ -58,3 +58,4 @@ class VehicleProfile(BaseModel):
                 tank_range_km=550.0,
                 ground_clearance_mm=200 if st == VehicleSubtype.SUV else 165
             )
+

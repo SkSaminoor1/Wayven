@@ -98,3 +98,4 @@ class PitstopScheduler:
             s.stop_order = i + 1
 
         return stops
+

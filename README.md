@@ -113,3 +113,4 @@ docker compose up --build
 * **Provider Abstraction**: All route and hotel access uses Clean Architecture interfaces (`IRouteProvider` and `IHotelProvider`), making live Google Maps integration entirely optional.
 * **Zero Secret Leakage**: No API keys are bundled with client-side code.
 * **Indian Coordinate Boundaries**: Validates coordinates within Indian territory ($6.0^\circ\text{N} - 37.5^\circ\text{N}$, $68.0^\circ\text{E} - 97.5^\circ\text{E}$).
+

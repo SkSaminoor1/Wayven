@@ -50,3 +50,4 @@ describe("VehicleSelector Component", () => {
     expect(screen.getByText(/Indian Expressway Restrictions Enabled/i)).toBeInTheDocument();
   });
 });
+

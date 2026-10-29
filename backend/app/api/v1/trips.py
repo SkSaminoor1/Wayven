@@ -163,3 +163,4 @@ async def get_saved_trip(
         "route_provider": trip.route_provider,
         "is_simulated": trip.is_simulated,
     }
+

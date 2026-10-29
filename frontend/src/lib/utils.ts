@@ -23,3 +23,4 @@ export function formatDuration(hours: number): string {
   if (minutes === 0) return `${wholeHours} hrs`;
   return `${wholeHours}h ${minutes}m`;
 }
+
