@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+venv/
+__pycache__/
+*.pyc
+
+# Next.js
+.next/
+out/
+build/
+dist/
+
+# Environment files
+.env
+.env.local
+.env*.local
+
+# Database
+*.db
+*.sqlite3
+
+# Testing & Coverage
+.coverage
+coverage/
+.pytest_cache/
+
+# OS Files
+.DS_Store
+Thumbs.db

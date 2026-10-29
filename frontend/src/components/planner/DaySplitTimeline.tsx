@@ -1,0 +1,113 @@
+import React from "react";
+import { Calendar, Clock, MapPin, Fuel, Utensils, Flag } from "lucide-react";
+import { ItineraryDay, VehicleCategory } from "@/lib/types";
+import { formatKm, formatDuration } from "@/lib/utils";
+import { HotelCard } from "./HotelCard";
+
+interface DaySplitTimelineProps {
+  days: ItineraryDay[];
+  category: VehicleCategory;
+}
+
+export const DaySplitTimeline: React.FC<DaySplitTimelineProps> = ({ days, category }) => {
+  return (
+    <div className="space-y-6">
+      {days.map((day) => {
+        return (
+          <div
+            key={day.day_number}
+            className="bg-stone-50 rounded-2xl border border-stone-200 p-4 sm:p-6 space-y-4"
+          >
+            {/* Header */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-stone-200 gap-2">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-xl bg-orange-600 text-white font-extrabold flex items-center justify-center text-sm shadow-sm">
+                  D{day.day_number}
+                </div>
+                <div>
+                  <h3 className="font-extrabold text-base text-stone-900">
+                    {day.start_city} &rarr; {day.end_city}
+                  </h3>
+                  <div className="text-xs text-stone-500 flex items-center gap-2 mt-0.5">
+                    {day.date && (
+                      <span className="flex items-center gap-1 font-medium">
+                        <Calendar className="w-3 h-3" />
+                        {day.date}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 self-start sm:self-auto text-xs font-semibold">
+                <span className="px-2.5 py-1 bg-white border border-stone-200 rounded-md text-stone-800 flex items-center gap-1">
+                  <MapPin className="w-3.5 h-3.5 text-orange-600" />
+                  {formatKm(day.distance_km)}
+                </span>
+                <span className="px-2.5 py-1 bg-white border border-stone-200 rounded-md text-stone-800 flex items-center gap-1">
+                  <Clock className="w-3.5 h-3.5 text-orange-600" />
+                  ~{formatDuration(day.duration_hours)}
+                </span>
+              </div>
+            </div>
+
+            {/* Pit-Stops Timeline */}
+            {day.pit_stops && day.pit_stops.length > 0 && (
+              <div className="space-y-2">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
+                  Recommended Highway Pit-Stops
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {day.pit_stops.map((stop) => {
+                    const isFuel = stop.stop_type === "fuel";
+                    return (
+                      <div
+                        key={stop.stop_order}
+                        className="bg-white p-3 rounded-xl border border-stone-200 flex items-start gap-3 shadow-xs"
+                      >
+                        <div
+                          className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
+                            isFuel ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800"
+                          }`}
+                        >
+                          {isFuel ? <Fuel className="w-4 h-4" /> : <Utensils className="w-4 h-4" />}
+                        </div>
+                        <div className="text-xs space-y-0.5">
+                          <div className="font-bold text-stone-900 flex items-center gap-1.5">
+                            <span>{stop.name}</span>
+                            <span className="text-[10px] text-stone-400 font-normal">
+                              (+{Math.round(stop.stop_after_km)} km)
+                            </span>
+                          </div>
+                          {stop.note && (
+                            <p className="text-[11px] text-stone-600">{stop.note}</p>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Overnight Staging Stay if present */}
+            {day.overnight_stay ? (
+              <div className="space-y-2 pt-2">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-stone-500 flex items-center gap-1.5">
+                  <Flag className="w-3.5 h-3.5 text-orange-600" />
+                  <span>Staging Night Halt Accommodation</span>
+                </div>
+                <HotelCard hotel={day.overnight_stay} />
+              </div>
+            ) : (
+              <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center gap-2 text-xs font-semibold text-emerald-800">
+                <Flag className="w-4 h-4 text-emerald-600" />
+                <span>Destination reached! Journey concludes at {day.end_city}.</span>
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+};

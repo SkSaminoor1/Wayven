@@ -1,0 +1,200 @@
+[
+  {
+    "id": "mumbai-goa-nh66",
+    "title": "Mumbai to Goa (NH-66 Coastal & Ghat Route)",
+    "description": "Iconic coastal road trip traversing the Sahyadri mountains, Konkan mango orchards, and emerald ghats.",
+    "origin": { "name": "Mumbai, Maharashtra", "lat": 18.9220, "lng": 72.8347 },
+    "destination": { "name": "Panaji, Goa", "lat": 15.4909, "lng": 73.8278 },
+    "distance_km": 575.0,
+    "duration_hours": 13.5,
+    "recommended_days_car": 1,
+    "recommended_days_bike": 2,
+    "staging_stops": [
+      { "name": "Chiplun", "lat": 17.5323, "lng": 73.5177, "after_km": 245.0, "reason": "Mid-way transit hub with reliable riverview stays & secured parking." },
+      { "name": "Ratnagiri", "lat": 16.9902, "lng": 73.3120, "after_km": 330.0, "reason": "Coastal transit halt with excellent Konkani dining." }
+    ],
+    "pit_stops": [
+      { "type": "food_chai", "name": "Dutta Snacks, Panvel", "lat": 18.9894, "lng": 73.1175, "after_km": 48.0, "note": "Iconic Misal Pav & Chai break" },
+      { "type": "fuel", "name": "IOCL COCO Highway Fuel, Kolad", "lat": 18.4231, "lng": 73.1812, "after_km": 115.0, "note": "Clean washrooms & Nitrogen tyre fill" },
+      { "type": "food_chai", "name": "Hotel Abhishek Highway Pride, Khed", "lat": 17.7201, "lng": 73.3912, "after_km": 210.0, "note": "Thali & shaded motorcycle parking" },
+      { "type": "fuel", "name": "BPCL Highway Oasis, Kankavli", "lat": 16.2680, "lng": 73.7118, "after_km": 440.0, "note": "Last major 24/7 fuel point before Goa border" }
+    ],
+    "advisories": [
+      {
+        "severity": "warning",
+        "category": "expressway_ban",
+        "title": "Motorcycles Restricted on Mumbai-Pune Expressway",
+        "message": "When taking the Pune-Kolhapur route, 2-wheelers must ride via Old NH-48 (Khopoli/Khandala ghat). On NH-66, all vehicles are permitted."
+      },
+      {
+        "severity": "info",
+        "category": "ghat_caution",
+        "title": "Kashedi & Parshuram Ghat Sections",
+        "message": "Sharp hairpin curves and blind turns. Maintain engine braking downhill and avoid overtaking heavy trucks on turns."
+      }
+    ],
+    "polyline": [
+      [18.9220, 72.8347],
+      [19.0178, 72.8478],
+      [19.0596, 73.0033],
+      [18.9894, 73.1175],
+      [18.7520, 73.1420],
+      [18.4231, 73.1812],
+      [18.1510, 73.3320],
+      [17.7201, 73.3912],
+      [17.5323, 73.5177],
+      [17.1520, 73.4910],
+      [16.9902, 73.3120],
+      [16.6510, 73.5510],
+      [16.2680, 73.7118],
+      [15.9120, 73.8190],
+      [15.7100, 73.8320],
+      [15.4909, 73.8278]
+    ]
+  },
+  {
+    "id": "delhi-manali-himalayan",
+    "title": "Delhi to Manali Himalayan Trail",
+    "description": "From the Grand Trunk Road of Haryana to the misty Beas valley in Himachal Pradesh.",
+    "origin": { "name": "New Delhi", "lat": 28.6139, "lng": 77.2090 },
+    "destination": { "name": "Manali, Himachal Pradesh", "lat": 32.2396, "lng": 77.1887 },
+    "distance_km": 535.0,
+    "duration_hours": 12.0,
+    "recommended_days_car": 1,
+    "recommended_days_bike": 2,
+    "staging_stops": [
+      { "name": "Chandigarh / Zirakpur", "lat": 30.6425, "lng": 76.8173, "after_km": 240.0, "reason": "Foot of the Himalayas. Great transit hotels and bike servicing garages." },
+      { "name": "Mandi", "lat": 31.7087, "lng": 76.9320, "after_km": 425.0, "reason": "Scenic riverside town before the steep climb into Kullu valley." }
+    ],
+    "pit_stops": [
+      { "type": "food_chai", "name": "Amrik Sukhdev Dhaba, Murthal", "lat": 29.0438, "lng": 77.0700, "after_km": 55.0, "note": "Legendary Aloo/Gobi Paranthas & White Butter" },
+      { "type": "fuel", "name": "HPCL Auto Care Centre, Karnal", "lat": 29.6857, "lng": 76.9905, "after_km": 130.0, "note": "Fast FASTag fuel & tyre check" },
+      { "type": "food_chai", "name": "Heritage Haveli, Ropar", "lat": 30.9664, "lng": 76.5331, "after_km": 285.0, "note": "Comfortable Punjabi meal before hill ascent" },
+      { "type": "scenic_viewpoint", "name": "Pandoh Dam Overlook", "lat": 31.6698, "lng": 77.0543, "after_km": 445.0, "note": "Majestic turquoise reservoir view" }
+    ],
+    "advisories": [
+      {
+        "severity": "critical",
+        "category": "monsoon_hazard",
+        "title": "Monsoon Landslide & Flash Flood Warning",
+        "message": "Kiratpur-Mandi-Aut stretch is sensitive during July-September monsoons. Verify Himachal Police live traffic advisory before departure."
+      },
+      {
+        "severity": "info",
+        "category": "ghat_caution",
+        "title": "Aut Tunnel & Valley Curves",
+        "message": "3-km long Aut tunnel requires dipped headlights. Beware of sudden rockfall zones and oncoming state transport buses."
+      }
+    ],
+    "polyline": [
+      [28.6139, 77.2090],
+      [28.8520, 77.1020],
+      [29.0438, 77.0700],
+      [29.3909, 76.9635],
+      [29.6857, 76.9905],
+      [30.1500, 76.8500],
+      [30.3782, 76.7767],
+      [30.6425, 76.8173],
+      [30.9664, 76.5331],
+      [31.2500, 76.6200],
+      [31.4200, 76.7800],
+      [31.7087, 76.9320],
+      [31.6698, 77.0543],
+      [31.9566, 77.1095],
+      [32.2396, 77.1887]
+    ]
+  },
+  {
+    "id": "bengaluru-ooty-nilgiris",
+    "title": "Bengaluru to Ooty (Nilgiri Hills & Tiger Reserve)",
+    "description": "Through royal Mysuru, Bandipur forests, and the adrenaline-packed 36 hairpin bends of Kalhatti.",
+    "origin": { "name": "Bengaluru, Karnataka", "lat": 12.9716, "lng": 77.5946 },
+    "destination": { "name": "Ooty, Tamil Nadu", "lat": 11.4102, "lng": 76.6950 },
+    "distance_km": 275.0,
+    "duration_hours": 6.5,
+    "recommended_days_car": 1,
+    "recommended_days_bike": 1,
+    "staging_stops": [
+      { "name": "Mysuru", "lat": 12.2958, "lng": 76.6394, "after_km": 145.0, "reason": "Heritage halt with royal palace views and abundant stay options." },
+      { "name": "Gundlupet", "lat": 11.8080, "lng": 76.6917, "after_km": 205.0, "reason": "Last town before Bandipur gate. Essential halt if arriving late afternoon." }
+    ],
+    "pit_stops": [
+      { "type": "food_chai", "name": "Bidadi Thatte Idli Corner", "lat": 12.7960, "lng": 77.3820, "after_km": 36.0, "note": "Famous piping hot Thatte Idli with butter and spicy chutney" },
+      { "type": "food_chai", "name": "Mylari Hotel, Mysuru", "lat": 12.3080, "lng": 76.6560, "after_km": 146.0, "note": "Iconic melt-in-mouth Mysuru Dosa" },
+      { "type": "fuel", "name": "BPCL Highway Fuel, Gundlupet", "lat": 11.8020, "lng": 76.6890, "after_km": 204.0, "note": "Top up tank before entering forest stretch" },
+      { "type": "scenic_viewpoint", "name": "Kalhatti 36 Hairpin Bends Lookout", "lat": 11.4900, "lng": 76.7100, "after_km": 260.0, "note": "Dramatic valley view. Strictly 1st & 2nd gear." }
+    ],
+    "advisories": [
+      {
+        "severity": "critical",
+        "category": "wildlife_curfew",
+        "title": "Bandipur National Park Night Traffic Ban (9:00 PM - 6:00 AM)",
+        "message": "NH-766 through Bandipur is strictly closed to all private vehicular traffic between 9:00 PM and 6:00 AM to protect wildlife. Plan to cross Gundlupet check-post before 8:30 PM."
+      },
+      {
+        "severity": "warning",
+        "category": "expressway_ban",
+        "title": "Bengaluru-Mysuru Expressway (NH-275) Bike Ban",
+        "message": "Motorcycles and 2-wheelers are prohibited on the main elevated access-controlled carriageway. Riders must use the 2-lane service road or the Kanakapura (NH-948) route."
+      },
+      {
+        "severity": "warning",
+        "category": "ghat_caution",
+        "title": "Kalhatti Ghat 36 Hairpin Bends Descent",
+        "message": "Steep 12% gradient. Downhill vehicles must yield to climbing vehicles. Do not coast in neutral; use engine braking to prevent brake pad overheating."
+      }
+    ],
+    "polyline": [
+      [12.9716, 77.5946],
+      [12.7960, 77.3820],
+      [12.6050, 77.2010],
+      [12.5200, 76.8900],
+      [12.4150, 76.7100],
+      [12.2958, 76.6394],
+      [12.1200, 76.6800],
+      [11.9500, 76.6900],
+      [11.8080, 76.6917],
+      [11.6650, 76.6300],
+      [11.5800, 76.6000],
+      [11.4900, 76.7100],
+      [11.4102, 76.6950]
+    ]
+  },
+  {
+    "id": "delhi-jaipur-rajasthan",
+    "title": "Delhi to Jaipur (Heritage Highway NH-48)",
+    "description": "The royal gateway from the capital to the Pink City of Rajasthan with heritage palaces and dhabas.",
+    "origin": { "name": "New Delhi", "lat": 28.6139, "lng": 77.2090 },
+    "destination": { "name": "Jaipur, Rajasthan", "lat": 26.9124, "lng": 75.7873 },
+    "distance_km": 280.0,
+    "duration_hours": 5.5,
+    "recommended_days_car": 1,
+    "recommended_days_bike": 1,
+    "staging_stops": [
+      { "name": "Neemrana", "lat": 27.9888, "lng": 76.3883, "after_km": 125.0, "reason": "Mid-way heritage transit town, famous for Neemrana Fort Palace and clean highway diners." }
+    ],
+    "pit_stops": [
+      { "type": "food_chai", "name": "Old Rao Hotel, Dharuhera", "lat": 28.2045, "lng": 76.7865, "after_km": 72.0, "note": "Famous for hot stuffed paranthas and kulhad chai" },
+      { "type": "fuel", "name": "IOCL Swagat Highway Outlet, Shahpura", "lat": 27.3890, "lng": 75.9610, "after_km": 210.0, "note": "Dedicated driver lounge & air check" }
+    ],
+    "advisories": [
+      {
+        "severity": "info",
+        "category": "speed_monitoring",
+        "title": "Automated Speed Cameras on NH-48",
+        "message": "Gurugram to Kotputli stretch has frequent speed radars (80 km/h for heavy vehicles, 100 km/h for cars). Keep within legal limits."
+      }
+    ],
+    "polyline": [
+      [28.6139, 77.2090],
+      [28.4595, 77.0266],
+      [28.3500, 76.9100],
+      [28.2045, 76.7865],
+      [27.9888, 76.3883],
+      [27.7100, 76.2000],
+      [27.3890, 75.9610],
+      [27.1500, 75.8900],
+      [26.9124, 75.7873]
+    ]
+  }
+]

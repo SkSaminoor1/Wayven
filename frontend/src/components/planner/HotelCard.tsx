@@ -1,0 +1,79 @@
+import React from "react";
+import { ShieldCheck, Star, Zap, Wrench, BedDouble, AlertCircle } from "lucide-react";
+import { HotelStay } from "@/lib/types";
+import { formatCurrencyINR } from "@/lib/utils";
+import { DemoBadge } from "../shared/DemoBadge";
+
+interface HotelCardProps {
+  hotel: HotelStay;
+}
+
+export const HotelCard: React.FC<HotelCardProps> = ({ hotel }) => {
+  return (
+    <div className="bg-white rounded-xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+      {/* Top Banner with Demo Badge */}
+      <div className="bg-amber-500/10 px-3.5 py-2 border-b border-amber-500/20 flex items-center justify-between">
+        <DemoBadge label="SIMULATED DEMO STAY" />
+        <span className="text-[11px] font-bold text-amber-900">
+          Staging Overnight Transit
+        </span>
+      </div>
+
+      <div className="p-4 space-y-3">
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <h4 className="font-bold text-stone-900 text-sm flex items-center gap-1.5">
+              <BedDouble className="w-4 h-4 text-orange-600 shrink-0" />
+              <span>{hotel.name}</span>
+            </h4>
+            <p className="text-xs text-stone-500 mt-0.5">{hotel.city}, India</p>
+          </div>
+
+          <div className="text-right shrink-0">
+            <div className="text-sm font-extrabold text-stone-900">
+              {formatCurrencyINR(hotel.estimated_price_inr)}
+            </div>
+            <div className="text-[10px] text-stone-500 font-medium">
+              {hotel.price_label}
+            </div>
+          </div>
+        </div>
+
+        {/* Feature Badges for Road Trips */}
+        <div className="flex flex-wrap gap-1.5 pt-1">
+          {hotel.has_secured_parking && (
+            <span className="inline-flex items-center gap-1 text-[11px] font-medium bg-emerald-50 text-emerald-800 px-2 py-0.5 rounded border border-emerald-200">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+              Gated Secure Parking
+            </span>
+          )}
+
+          {hotel.is_bike_friendly && (
+            <span className="inline-flex items-center gap-1 text-[11px] font-medium bg-orange-50 text-orange-800 px-2 py-0.5 rounded border border-orange-200">
+              <Wrench className="w-3.5 h-3.5 text-orange-600" />
+              Motorcycle Friendly / Wash Point
+            </span>
+          )}
+
+          {hotel.has_ev_charging && (
+            <span className="inline-flex items-center gap-1 text-[11px] font-medium bg-sky-50 text-sky-800 px-2 py-0.5 rounded border border-sky-200">
+              <Zap className="w-3.5 h-3.5 text-sky-600" />
+              EV Charger
+            </span>
+          )}
+
+          <span className="inline-flex items-center gap-1 text-[11px] font-medium bg-amber-50 text-amber-800 px-2 py-0.5 rounded border border-amber-200">
+            <Star className="w-3 h-3 text-amber-500 fill-amber-500" />
+            {hotel.rating} Rating
+          </span>
+        </div>
+
+        {/* Disclaimer Notice */}
+        <div className="pt-2 border-t border-stone-100 flex items-start gap-1.5 text-[10px] text-stone-500 italic">
+          <AlertCircle className="w-3.5 h-3.5 text-stone-400 shrink-0 mt-0.5" />
+          <span>{hotel.disclaimer}</span>
+        </div>
+      </div>
+    </div>
+  );
+};

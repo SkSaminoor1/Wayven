@@ -1,0 +1,145 @@
+export type VehicleCategory = 'car' | 'motorcycle';
+
+export type VehicleSubtype =
+  | 'hatchback'
+  | 'sedan'
+  | 'suv'
+  | 'car_ev'
+  | 'commuter'
+  | 'cruiser'
+  | 'adventure'
+  | 'sport_tourer';
+
+export type FuelType = 'petrol' | 'diesel' | 'ev';
+
+export type TravelPace = 'chill' | 'balanced' | 'hardcore';
+
+export interface GeoPoint {
+  lat: number;
+  lng: number;
+  name?: string;
+}
+
+export interface VehicleProfile {
+  category: VehicleCategory;
+  subtype: VehicleSubtype;
+  fuel_type: FuelType;
+  mileage_kmpl: number;
+  tank_range_km: number;
+  ground_clearance_mm?: number;
+}
+
+export interface TripPreferences {
+  pace: TravelPace;
+  avoid_tolls: boolean;
+  avoid_highways: boolean;
+  prefer_scenic: boolean;
+  allow_night_driving: boolean;
+}
+
+export interface AdvisoryItem {
+  severity: 'info' | 'warning' | 'critical';
+  category: string;
+  title: string;
+  message: string;
+  action_item?: string;
+}
+
+export interface HotelStay {
+  id: string;
+  name: string;
+  city: string;
+  location: GeoPoint;
+  rating: number;
+  star_category: number;
+  estimated_price_inr: number;
+  price_label: string;
+  has_secured_parking: boolean;
+  has_ev_charging: boolean;
+  is_bike_friendly: boolean;
+  contact_phone?: string;
+  amenities: string[];
+  is_demo_data: boolean;
+  disclaimer: string;
+}
+
+export interface WaypointStop {
+  stop_order: number;
+  stop_type: 'fuel' | 'food_chai' | 'scenic_viewpoint' | 'border_check' | 'overnight_halt';
+  name: string;
+  lat: number;
+  lng: number;
+  stop_after_km: number;
+  recommended_duration_min: number;
+  note?: string;
+}
+
+export interface ItineraryDay {
+  day_number: number;
+  date?: string;
+  start_city: string;
+  end_city: string;
+  distance_km: number;
+  duration_hours: number;
+  polyline: [number, number][];
+  pit_stops: WaypointStop[];
+  overnight_stay?: HotelStay | null;
+  advisories: AdvisoryItem[];
+  summary: string;
+}
+
+export interface CostBreakdown {
+  fuel_inr: number;
+  tolls_inr: number;
+  hotel_inr: number;
+  food_misc_inr: number;
+  total_inr: number;
+  currency: string;
+  fuel_quantity: number;
+  disclaimer: string;
+}
+
+export interface ChecklistCategory {
+  category_name: string;
+  items: string[];
+}
+
+export interface TripPlanResponse {
+  trip_id: string;
+  title: string;
+  is_simulated_data: boolean;
+  route_provider: string;
+  origin: GeoPoint;
+  destination: GeoPoint;
+  total_distance_km: number;
+  total_duration_hours: number;
+  total_days: number;
+  vehicle_profile: VehicleProfile;
+  preferences: TripPreferences;
+  vehicle_advisories: AdvisoryItem[];
+  days: ItineraryDay[];
+  cost_breakdown: CostBreakdown;
+  packing_checklist: ChecklistCategory[];
+  full_route_polyline: [number, number][];
+}
+
+export interface TripPlanRequest {
+  origin: GeoPoint;
+  destination: GeoPoint;
+  start_date?: string;
+  vehicle: VehicleProfile;
+  preferences: TripPreferences;
+}
+
+export interface CorridorPreset {
+  id: string;
+  title: string;
+  description: string;
+  origin: GeoPoint;
+  destination: GeoPoint;
+  distance_km: number;
+  duration_hours: number;
+  recommended_days_car: number;
+  recommended_days_bike: number;
+  polyline: [number, number][];
+}

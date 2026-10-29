@@ -1,0 +1,68 @@
+[
+  {
+    "id": "delhi-mumbai-expressway",
+    "name": "NE-4 Delhi-Mumbai Expressway",
+    "motorcycles_allowed": false,
+    "restriction_reason": "NHAI Gazette: Two-wheelers, three-wheelers, tractors and non-motorized vehicles are prohibited on high-speed access-controlled expressways for safety reasons.",
+    "alternative_highway": "NH-48 via Jaipur-Udaipur-Ahmedabad-Vadodara-Surat",
+    "speed_limit_car_kmph": 120,
+    "speed_limit_bike_kmph": 0,
+    "has_tolls": true,
+    "toll_system": "FASTag ANPR / Barrier"
+  },
+  {
+    "id": "samruddhi-mahamarg",
+    "name": "Hindu Hrudaysamrat Balasaheb Thackeray Maharashtra Samruddhi Mahamarg",
+    "motorcycles_allowed": false,
+    "restriction_reason": "MSRDC: Two-wheelers, autorickshaws and slow-moving vehicles are banned on Samruddhi Mahamarg due to crosswinds and high design speeds.",
+    "alternative_highway": "NH-53 / NH-753 / Old Mumbai-Nagpur Highway",
+    "speed_limit_car_kmph": 120,
+    "speed_limit_bike_kmph": 0,
+    "has_tolls": true,
+    "toll_system": "FASTag"
+  },
+  {
+    "id": "mumbai-pune-expressway",
+    "name": "Yashwantrao Chavan Mumbai Pune Expressway",
+    "motorcycles_allowed": false,
+    "restriction_reason": "Motorcycles, scooters, and three-wheelers are barred. Riders must use the Old Mumbai-Pune Highway (NH-48 via Khopoli/Khandala).",
+    "alternative_highway": "Old Mumbai-Pune Highway (NH-48)",
+    "speed_limit_car_kmph": 100,
+    "speed_limit_bike_kmph": 0,
+    "has_tolls": true,
+    "toll_system": "FASTag"
+  },
+  {
+    "id": "bengaluru-mysuru-expressway",
+    "name": "NH-275 Bengaluru-Mysuru Expressway",
+    "motorcycles_allowed": false,
+    "restriction_reason": "NHAI notification: Two-wheelers, autos, and non-motorized vehicles prohibited on main access-controlled carriageway since August 2023. Bikes must use the service roads.",
+    "alternative_highway": "Service roads of NH-275 / Old Bengaluru-Mysuru Road via Kanakapura (NH-948)",
+    "speed_limit_car_kmph": 100,
+    "speed_limit_bike_kmph": 0,
+    "has_tolls": true,
+    "toll_system": "FASTag"
+  },
+  {
+    "id": "yamuna-expressway",
+    "name": "Yamuna Expressway (Greater Noida to Agra)",
+    "motorcycles_allowed": true,
+    "restriction_reason": "Motorcycles permitted on Yamuna Expressway with strict helmet enforcement and separate toll lane.",
+    "alternative_highway": "NH-19 (Old NH-2) via Mathura",
+    "speed_limit_car_kmph": 100,
+    "speed_limit_bike_kmph": 80,
+    "has_tolls": true,
+    "toll_system": "FASTag"
+  },
+  {
+    "id": "eastern-peripheral-expressway",
+    "name": "NE-2 Eastern Peripheral Expressway (KGP Expressway)",
+    "motorcycles_allowed": false,
+    "restriction_reason": "Two-wheelers prohibited on the main expressway access.",
+    "alternative_highway": "Peripheral State Highways / Delhi Ring Road",
+    "speed_limit_car_kmph": 120,
+    "speed_limit_bike_kmph": 0,
+    "has_tolls": true,
+    "toll_system": "FASTag"
+  }
+]
