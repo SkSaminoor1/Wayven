@@ -57,6 +57,21 @@ class TripPlanRequest(BaseModel):
     vehicle: VehicleProfile = Field(default_factory=lambda: VehicleProfile.default_for(VehicleCategory.CAR))
     preferences: TripPreferences = Field(default_factory=TripPreferences)
 
+    @field_validator("destination")
+    @classmethod
+    def check_distinct_endpoints(cls, v: GeoPoint, info) -> GeoPoint:
+        origin = info.data.get("origin")
+        if origin and abs(origin.lat - v.lat) < 0.005 and abs(origin.lng - v.lng) < 0.005:
+            raise ValueError("Origin and destination must be distinct geographic locations.")
+        return v
+
+    @field_validator("start_date")
+    @classmethod
+    def check_future_date(cls, v: Optional[date]) -> Optional[date]:
+        if v and v < date.today():
+            raise ValueError("Departure date cannot be in the past.")
+        return v
+
 
 class TripPreviewRequest(BaseModel):
     origin: GeoPoint
@@ -84,6 +99,13 @@ class TripPreviewRequest(BaseModel):
         origin = info.data.get("origin")
         if origin and abs(origin.lat - v.lat) < 0.005 and abs(origin.lng - v.lng) < 0.005:
             raise ValueError("Origin and destination must be distinct geographic locations.")
+        return v
+
+    @field_validator("departure_date")
+    @classmethod
+    def check_future_date(cls, v: Optional[date]) -> Optional[date]:
+        if v and v < date.today():
+            raise ValueError("Departure date cannot be in the past.")
         return v
 
 

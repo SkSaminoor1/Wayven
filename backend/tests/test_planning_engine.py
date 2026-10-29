@@ -187,3 +187,58 @@ async def test_google_provider_gracefully_falls_back_when_disabled():
     assert res.provider == "mock"
     assert res.is_simulated is True
     assert res.total_distance_km > 500.0
+
+
+# 7. Date Handling & Past Date Rejection Tests
+@pytest.mark.asyncio
+async def test_rejects_past_departure_date_preview(client: AsyncClient):
+    payload = {
+        "origin": {"lat": 18.9220, "lng": 72.8347, "name": "Mumbai"},
+        "destination": {"lat": 15.4909, "lng": 73.8278, "name": "Goa"},
+        "departure_date": "2020-01-01",
+        "vehicle_type": "car",
+    }
+    response = await client.post("/api/v1/trips/preview", json=payload)
+    assert response.status_code == 422
+    err_body = response.json()
+    assert "Departure date cannot be in the past" in str(err_body)
+
+
+@pytest.mark.asyncio
+async def test_rejects_past_start_date_plan(client: AsyncClient):
+    payload = {
+        "origin": {"lat": 18.9220, "lng": 72.8347, "name": "Mumbai"},
+        "destination": {"lat": 15.4909, "lng": 73.8278, "name": "Goa"},
+        "start_date": "2020-01-01",
+        "vehicle": {
+            "category": "car",
+            "subtype": "suv",
+            "fuel_type": "diesel",
+            "mileage_kmpl": 16.0,
+            "tank_range_km": 550.0,
+        },
+        "preferences": {
+            "pace": "balanced",
+            "avoid_tolls": False,
+            "avoid_highways": False,
+            "prefer_scenic": True,
+            "allow_night_driving": False,
+        },
+    }
+    response = await client.post("/api/v1/trips/plan", json=payload)
+    assert response.status_code == 422
+    err_body = response.json()
+    assert "Departure date cannot be in the past" in str(err_body)
+
+
+@pytest.mark.asyncio
+async def test_rejects_malformed_date(client: AsyncClient):
+    payload = {
+        "origin": {"lat": 18.9220, "lng": 72.8347, "name": "Mumbai"},
+        "destination": {"lat": 15.4909, "lng": 73.8278, "name": "Goa"},
+        "departure_date": "not-a-valid-date",
+        "vehicle_type": "car",
+    }
+    response = await client.post("/api/v1/trips/preview", json=payload)
+    assert response.status_code == 422
+
