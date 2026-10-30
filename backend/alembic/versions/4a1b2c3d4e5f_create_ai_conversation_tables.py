@@ -77,3 +77,4 @@ def downgrade() -> None:
     op.drop_table('ai_structured_contexts')
     op.drop_table('ai_messages')
     op.drop_table('ai_conversations')
+

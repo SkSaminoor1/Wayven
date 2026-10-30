@@ -17,7 +17,11 @@ from app.schemas.conversation import (
     AIConversationListItem,
     SendMessageRequest,
     SendMessageResponse,
+    AssistantChatRequest,
+    AssistantChatResponse,
+    ActionConfirmRequest,
 )
+from app.ai.travel_assistant import TravelAssistant
 
 router = APIRouter()
 
@@ -208,3 +212,95 @@ async def cleanup_expired_conversations(
     mgr = ConversationManager(ai_provider)
     cleaned = await mgr.cleanup_expired(db)
     return {"cleaned_count": cleaned}
+
+
+# ── AI Travel Assistant Endpoints ────────────────────────────────────────────
+
+@router.post(
+    "/conversations/{conversation_id}/assistant",
+    response_model=AssistantChatResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Chat with Wayven AI Travel Assistant",
+    description="""
+    Interact with the AI Travel Assistant about the currently selected trip.
+    Supports itinerary explanation, package comparison, hotel comparison,
+    previewing cheaper hotels, previewing pace changes, and proposal generation.
+    Never modifies the trip without explicit user confirmation.
+    """,
+)
+async def chat_with_travel_assistant(
+    conversation_id: str,
+    request: AssistantChatRequest,
+    db: AsyncSession = Depends(get_db),
+    ai_provider: IAIProvider = Depends(get_ai_provider),
+) -> AssistantChatResponse:
+    assistant = TravelAssistant(ai_provider)
+    try:
+        res = await assistant.handle_message(
+            db=db,
+            conversation_id=conversation_id,
+            user_message=request.message,
+            session_id=request.session_id,
+            user_id=request.user_id,
+        )
+        return AssistantChatResponse(**res)
+    except PermissionError as e:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(e))
+    except ValueError as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+
+
+@router.post(
+    "/actions/{proposal_id}/confirm",
+    status_code=status.HTTP_200_OK,
+    summary="Confirm and Execute Trip Action Proposal",
+    description="""
+    Confirms an unexpired action proposal (such as swapping a hotel or altering trip pace).
+    Includes idempotency protection so duplicate confirmation calls return safely.
+    """,
+)
+async def confirm_action_proposal(
+    proposal_id: str,
+    request: ActionConfirmRequest,
+    db: AsyncSession = Depends(get_db),
+    ai_provider: IAIProvider = Depends(get_ai_provider),
+):
+    assistant = TravelAssistant(ai_provider)
+    try:
+        return await assistant.confirm_action(
+            db=db,
+            proposal_id=proposal_id,
+            session_id=request.session_id,
+            user_id=request.user_id,
+        )
+    except PermissionError as e:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(e))
+    except ValueError as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+
+
+@router.post(
+    "/actions/{proposal_id}/reject",
+    status_code=status.HTTP_200_OK,
+    summary="Reject an Action Proposal",
+    description="Rejects a pending proposal so it cannot be executed.",
+)
+async def reject_action_proposal(
+    proposal_id: str,
+    request: ActionConfirmRequest,
+    db: AsyncSession = Depends(get_db),
+    ai_provider: IAIProvider = Depends(get_ai_provider),
+):
+    assistant = TravelAssistant(ai_provider)
+    try:
+        return await assistant.reject_action(
+            db=db,
+            proposal_id=proposal_id,
+            session_id=request.session_id,
+            user_id=request.user_id,
+        )
+    except PermissionError as e:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(e))
+    except ValueError as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+

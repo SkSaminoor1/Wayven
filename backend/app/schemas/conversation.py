@@ -85,3 +85,23 @@ class SendMessageResponse(BaseModel):
     clarification_questions: List[ClarificationQuestion] = Field(default_factory=list)
     ready_for_generation: bool = False
     summary_created: bool = False
+
+
+class AssistantChatRequest(BaseModel):
+    message: str = Field(..., min_length=1, description="Message directed to the AI Travel Assistant")
+    session_id: Optional[str] = Field(default=None, description="Optional client session ID")
+    user_id: Optional[str] = Field(default=None, description="Optional authenticated user ID")
+
+
+class AssistantChatResponse(BaseModel):
+    conversation_id: str
+    trip_id: str
+    assistant_reply: str
+    tool_result: Optional[Dict[str, Any]] = None
+    proposal_id: Optional[str] = None
+
+
+class ActionConfirmRequest(BaseModel):
+    session_id: Optional[str] = Field(default=None, description="Optional client session ID")
+    user_id: Optional[str] = Field(default=None, description="Optional authenticated user ID")
+

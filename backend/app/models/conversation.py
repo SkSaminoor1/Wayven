@@ -5,6 +5,7 @@ from sqlalchemy import (
     Column,
     String,
     Integer,
+    Float,
     Boolean,
     DateTime,
     ForeignKey,
@@ -60,6 +61,12 @@ class AIConversation(Base):
         back_populates="conversation",
         cascade="all, delete-orphan",
         order_by="AIConversationSummary.created_at",
+    )
+    proposals = relationship(
+        "AIActionProposal",
+        back_populates="conversation",
+        cascade="all, delete-orphan",
+        order_by="AIActionProposal.created_at",
     )
     trip = relationship("Trip", foreign_keys=[trip_id])
 
@@ -133,3 +140,38 @@ class AIConversationSummary(Base):
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
 
     conversation = relationship("AIConversation", back_populates="summaries")
+
+
+class AIActionProposal(Base):
+    """
+    Stores proposed trip modifications (hotel replacement, rest days, pace changes).
+    Enforces user confirmation, proposal expiration TTL, and idempotency protection.
+    Never mutates the actual trip database until explicitly confirmed by the user.
+    """
+    __tablename__ = "ai_action_proposals"
+
+    id = Column(String(36), primary_key=True, default=generate_uuid)
+    conversation_id = Column(
+        String(36),
+        ForeignKey("ai_conversations.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    trip_id = Column(
+        String(36),
+        ForeignKey("trips.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    action_type = Column(String(50), nullable=False)  # "select_hotel", "apply_trip_change"
+    payload = Column(JSON, nullable=False)
+    price_delta_inr = Column(Float, nullable=False, default=0.0)
+    status = Column(String(20), nullable=False, default="pending")  # "pending", "confirmed", "rejected", "expired"
+    idempotency_key = Column(String(100), nullable=True, index=True)
+    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
+    expires_at = Column(DateTime(timezone=True), nullable=False, index=True)
+
+    conversation = relationship("AIConversation", back_populates="proposals")
+    trip = relationship("Trip", foreign_keys=[trip_id])
+
+

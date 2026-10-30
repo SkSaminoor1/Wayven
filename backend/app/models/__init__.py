@@ -10,6 +10,7 @@ from app.models.conversation import (
     AIMessage,
     AIStructuredContext,
     AIConversationSummary,
+    AIActionProposal,
 )
 
 __all__ = [
@@ -22,5 +23,6 @@ __all__ = [
     "AIMessage",
     "AIStructuredContext",
     "AIConversationSummary",
+    "AIActionProposal",
 ]
 
