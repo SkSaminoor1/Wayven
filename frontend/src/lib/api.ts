@@ -1,4 +1,14 @@
-import { TripPlanRequest, TripPlanResponse, TripPackagesResponse, CorridorPreset, CostBreakdown, HotelStay, VehicleProfile } from "./types";
+import {
+  TripPlanRequest,
+  TripPlanResponse,
+  TripPackagesResponse,
+  CorridorPreset,
+  CostBreakdown,
+  HotelStay,
+  VehicleProfile,
+  TripParseResponse,
+  ExtractedTripPreferences,
+} from "./types";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
 
@@ -81,6 +91,52 @@ export async function recalculateTripCost(payload: RecalculateCostPayload): Prom
   if (!res.ok) {
     const errorData = await res.json().catch(() => ({}));
     throw new Error(errorData.detail || "Failed to recalculate cost breakdown");
+  }
+
+  return res.json();
+}
+
+export async function parseTripWithAI(
+  prompt: string,
+  contextPreferences?: ExtractedTripPreferences
+): Promise<TripParseResponse> {
+  const res = await fetch(`${API_BASE_URL}/ai/parse-trip`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      user_prompt: prompt,
+      context_preferences: contextPreferences || null,
+    }),
+  });
+
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.detail || "Failed to analyze trip description with AI.");
+  }
+
+  return res.json();
+}
+
+export async function clarifyTripWithAI(
+  userResponse: string,
+  previousPreferences: ExtractedTripPreferences
+): Promise<TripParseResponse> {
+  const res = await fetch(`${API_BASE_URL}/ai/clarify-trip`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      user_response: userResponse,
+      previous_preferences: previousPreferences,
+    }),
+  });
+
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.detail || "Failed to submit clarification to AI.");
   }
 
   return res.json();

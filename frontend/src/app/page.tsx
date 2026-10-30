@@ -21,8 +21,9 @@ import {
 } from "lucide-react";
 import { VehicleSelector } from "@/components/planner/VehicleSelector";
 import { PaceSelector } from "@/components/planner/PaceSelector";
+import { AITripPlanner } from "@/components/planner/AITripPlanner";
 import { DemoBadge } from "@/components/shared/DemoBadge";
-import { planTrip, fetchTripPackages } from "@/lib/api";
+import { planTrip, fetchTripPackages, fetchHealth } from "@/lib/api";
 import {
   TripPlanRequest,
   VehicleProfile,
@@ -93,10 +94,36 @@ export default function HomePage() {
   });
 
   // ── UI State ─────────────────────────────────────────────────────────────
+  const [planningMode, setPlanningMode] = useState<"ai" | "manual">("manual");
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [advancedOpen, setAdvancedOpen] = useState<boolean>(false);
   const [heroImgError, setHeroImgError] = useState<boolean>(false);
+  const [aiStatus, setAiStatus] = useState<{
+    provider: string;
+    simulated: boolean;
+    model?: string;
+  } | null>(null);
+
+  // Probe backend AI & mock mode on mount
+  useEffect(() => {
+    fetchHealth()
+      .then((data) => {
+        if (data?.ai) {
+          setAiStatus({
+            provider: data.ai.provider || "mock",
+            simulated: data.ai.simulated ?? true,
+            model: data.ai.model,
+          });
+        }
+      })
+      .catch(() => {
+        setAiStatus({
+          provider: "mock",
+          simulated: true,
+        });
+      });
+  }, []);
 
   // Restore form config from sessionStorage (Edit Trip flow)
   useEffect(() => {
@@ -196,6 +223,57 @@ export default function HomePage() {
     }
   };
 
+  const handleAIPlanTrip = async (req: TripPlanRequest) => {
+    setIsLoading(true);
+    setErrorMsg(null);
+
+    const origKeyMatch = Object.entries(POPULAR_HUBS).find(
+      ([_, hub]) => Math.abs(hub.lat - req.origin.lat) < 0.05 && Math.abs(hub.lng - req.origin.lng) < 0.05
+    );
+    const destKeyMatch = Object.entries(POPULAR_HUBS).find(
+      ([_, hub]) => Math.abs(hub.lat - req.destination.lat) < 0.05 && Math.abs(hub.lng - req.destination.lng) < 0.05
+    );
+
+    const formConfig = {
+      originKey: origKeyMatch ? origKeyMatch[0] : originKey,
+      destKey: destKeyMatch ? destKeyMatch[0] : destKey,
+      startDate: req.start_date || startDate,
+      pace: req.preferences.pace,
+      travelers: req.preferences.travelers || 2,
+      hotelBudget: req.preferences.hotel_budget || 3500,
+      preferredDailyDistance: req.preferences.preferred_daily_distance || 300,
+      maxDrivingDuration: req.preferences.max_driving_duration || 7.0,
+      avoidTolls: req.preferences.avoid_tolls,
+      preferScenic: req.preferences.prefer_scenic,
+      vehicle: req.vehicle,
+    };
+
+    try {
+      const res = await planTrip(req);
+
+      // Best-effort fetch packages for multi-package selection
+      try {
+        const packagesRes = await fetchTripPackages(req);
+        if (packagesRes && packagesRes.packages && packagesRes.packages.length > 0) {
+          sessionStorage.setItem("wayven_packages_result", JSON.stringify(packagesRes));
+          sessionStorage.setItem("wayven_selected_package_id", packagesRes.packages[0].package_id);
+        }
+      } catch (e) {
+        sessionStorage.removeItem("wayven_packages_result");
+        sessionStorage.removeItem("wayven_selected_package_id");
+      }
+
+      sessionStorage.setItem("wayven_form_config", JSON.stringify(formConfig));
+      sessionStorage.setItem("wayven_trip_result", JSON.stringify(res));
+      router.push("/trip-results");
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Failed to generate road-trip plan.";
+      setErrorMsg(msg);
+      setIsLoading(false);
+      throw err;
+    }
+  };
+
   const handleSelectPreset = (
     orig: string,
     dest: string,
@@ -284,16 +362,61 @@ export default function HomePage() {
             <div className="flex items-center justify-between px-6 pt-5 pb-3 border-b border-stone-100">
               <h2 className="font-extrabold text-base text-stone-900 flex items-center gap-2">
                 <Compass className="w-5 h-5 text-[#176B52]" />
-                Configure Road Trip
+                <span>{planningMode === "ai" ? "Plan with Wayven AI" : "Configure Road Trip"}</span>
               </h2>
-              <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                Rule-Based Engine
+              <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                {planningMode === "ai"
+                  ? (aiStatus?.simulated ?? true ? "Zero-Spend AI" : "AI Provider Ready")
+                  : "Rule-Based Engine"}
               </span>
             </div>
 
-            <div className="p-5 sm:p-6 space-y-5">
-              {/* Row 1: Origin / Destination / Date */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {/* Mode Switcher */}
+            <div className="px-5 sm:px-6 pt-4 pb-1">
+              <div className="grid grid-cols-2 p-1 bg-stone-100/90 rounded-2xl border border-stone-200">
+                <button
+                  type="button"
+                  onClick={() => setPlanningMode("ai")}
+                  className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+                    planningMode === "ai"
+                      ? "bg-white text-[#176B52] shadow-sm ring-1 ring-stone-900/5"
+                      : "text-stone-600 hover:text-stone-900"
+                  }`}
+                  data-testid="mode-tab-ai"
+                >
+                  <Sparkles className="w-4 h-4 text-[#176B52]" />
+                  <span>Plan with AI</span>
+                  <span className="bg-[#E7F0E8] text-[#176B52] text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-emerald-300">
+                    New
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPlanningMode("manual")}
+                  className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+                    planningMode === "manual"
+                      ? "bg-white text-[#176B52] shadow-sm ring-1 ring-stone-900/5"
+                      : "text-stone-600 hover:text-stone-900"
+                  }`}
+                  data-testid="mode-tab-manual"
+                >
+                  <SlidersHorizontal className="w-4 h-4 text-stone-500" />
+                  <span>Plan Manually</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="p-5 sm:p-6">
+              {planningMode === "ai" ? (
+                <AITripPlanner
+                  onPlanTrip={handleAIPlanTrip}
+                  isPlanningTrip={isLoading}
+                  aiProviderInfo={aiStatus}
+                />
+              ) : (
+                <div className="space-y-5">
+                  {/* Row 1: Origin / Destination / Date */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-stone-600 uppercase tracking-wider mb-1 flex items-center gap-1">
                     <MapPin className="w-3.5 h-3.5 text-emerald-600" />
@@ -505,6 +628,8 @@ export default function HomePage() {
                   </>
                 )}
               </button>
+                </div>
+              )}
             </div>
           </div>
 

@@ -66,3 +66,4 @@ class TripParseResponse(BaseModel):
     clarification_questions: List[ClarificationQuestion] = Field(default_factory=list)
     ready_for_generation: bool = False
     structured_plan_request: Optional[TripPlanRequest] = None
+

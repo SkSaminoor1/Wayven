@@ -225,3 +225,4 @@ async def test_api_clarify_trip_endpoint():
         assert t2_data["extracted_preferences"]["travelers"] == 1
         assert "Mumbai" in t2_data["extracted_preferences"]["origin"]["name"]
         assert "Goa" in t2_data["extracted_preferences"]["destination"]["name"]
+

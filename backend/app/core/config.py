@@ -29,6 +29,16 @@ class Settings(BaseSettings):
     DIESEL_PRICE_INR: float = 92.50
     EV_PER_KWH_INR: float = 18.00
     
+    # AI Foundation Settings
+    AI_ENABLED: bool = False
+    AI_PROVIDER: str = "mock"  # "mock", "openai", "gemini"
+    AI_MODEL: Optional[str] = None
+    OPENAI_API_KEY: Optional[str] = None
+    GEMINI_API_KEY: Optional[str] = None
+    AI_MAX_INPUT_TOKENS: int = 4000
+    AI_MAX_OUTPUT_TOKENS: int = 800
+    AI_TIMEOUT_SECONDS: float = 30.0
+    
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

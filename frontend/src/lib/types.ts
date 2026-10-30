@@ -188,3 +188,43 @@ export interface TripPackagesResponse {
   rooms_count: number;
 }
 
+// ── AI Trip Planner Types ──────────────────────────────────────────────────
+export type AIParseStatus = 'complete' | 'needs_clarification' | 'invalid';
+
+export interface ClarificationQuestion {
+  field: string;
+  question: string;
+  options?: string[];
+}
+
+export interface ExtractedTripPreferences {
+  origin?: GeoPoint | null;
+  destination?: GeoPoint | null;
+  start_date?: string | null;
+  vehicle_category?: VehicleCategory | null;
+  vehicle_subtype?: VehicleSubtype | null;
+  fuel_type?: FuelType | null;
+  mileage_kmpl?: number | null;
+  tank_range_km?: number | null;
+  travelers?: number | null;
+  rooms_count?: number | null;
+  hotel_budget?: number | null;
+  pace?: TravelPace | null;
+  preferred_daily_distance?: number | null;
+  max_driving_duration?: number | null;
+  avoid_tolls?: boolean | null;
+  prefer_scenic?: boolean | null;
+  raw_origin_text?: string | null;
+  raw_destination_text?: string | null;
+}
+
+export interface TripParseResponse {
+  status: AIParseStatus;
+  extracted_preferences: ExtractedTripPreferences;
+  missing_fields: string[];
+  assumptions: string[];
+  clarification_questions: ClarificationQuestion[];
+  ready_for_generation: boolean;
+  structured_plan_request?: TripPlanRequest | null;
+}
+
