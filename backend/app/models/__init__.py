@@ -5,6 +5,12 @@ from app.models.trip import (
     StagingHotelModel,
     TripCostModel,
 )
+from app.models.conversation import (
+    AIConversation,
+    AIMessage,
+    AIStructuredContext,
+    AIConversationSummary,
+)
 
 __all__ = [
     "Trip",
@@ -12,5 +18,9 @@ __all__ = [
     "WaypointStopModel",
     "StagingHotelModel",
     "TripCostModel",
+    "AIConversation",
+    "AIMessage",
+    "AIStructuredContext",
+    "AIConversationSummary",
 ]
 

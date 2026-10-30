@@ -220,7 +220,7 @@ class NaturalLanguageTripParser:
                 data["hotel_budget"] = 7500.0
 
         # 7. Scenic & Tolls
-        if "avoid toll" in text or "no toll" in text or "toll-free" in text or "without toll" in text:
+        if re.search(r"avoid\s*(?:\w+\s*)?tolls?|no\s*tolls?|toll-free|without\s*tolls?", text):
             data["avoid_tolls"] = True
         elif "include toll" in text or "fastag" in text:
             data["avoid_tolls"] = False

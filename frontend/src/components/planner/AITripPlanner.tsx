@@ -687,3 +687,4 @@ export const AITripPlanner: React.FC<AITripPlannerProps> = ({
     </div>
   );
 };
+

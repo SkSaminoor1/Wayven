@@ -277,3 +277,4 @@ describe("AI Trip Planner Homepage Integration Test", () => {
     expect(await screen.findByText(/Trip Ready for Generation/i)).toBeInTheDocument();
   });
 });
+

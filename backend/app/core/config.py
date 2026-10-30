@@ -38,6 +38,11 @@ class Settings(BaseSettings):
     AI_MAX_INPUT_TOKENS: int = 4000
     AI_MAX_OUTPUT_TOKENS: int = 800
     AI_TIMEOUT_SECONDS: float = 30.0
+
+    # AI Conversation Management Settings
+    AI_RECENT_MESSAGES_WINDOW: int = 6
+    AI_SUMMARY_TRIGGER_THRESHOLD: int = 10
+    AI_CONVERSATION_TTL_DAYS: int = 30
     
     model_config = SettingsConfigDict(
         env_file=".env",
