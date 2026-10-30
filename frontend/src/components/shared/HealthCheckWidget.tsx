@@ -46,8 +46,8 @@ export const HealthCheckWidget: React.FC = () => {
       <CardHeader className="flex flex-row items-center justify-between pb-3">
         <div className="space-y-1">
           <CardTitle className="flex items-center gap-2">
-            <Activity className="w-5 h-5 text-orange-600" />
-            <span>WayVen Foundation Health Status</span>
+            <Activity className="w-5 h-5 text-[#176B52]" />
+            <span>Wayven Foundation Health Status</span>
           </CardTitle>
           <CardDescription>
             Live verification of FastAPI backend, database, and zero-spend mock mode
@@ -68,8 +68,8 @@ export const HealthCheckWidget: React.FC = () => {
 
       <CardContent className="space-y-4">
         {loading && !health ? (
-          <div className="py-6 text-center text-xs text-stone-500 flex items-center justify-center gap-2">
-            <RotateCcw className="w-4 h-4 animate-spin text-orange-600" />
+          <div className="py-6 text-center text-xs text-[#66736A] flex items-center justify-center gap-2">
+            <RotateCcw className="w-4 h-4 animate-spin text-[#176B52]" />
             <span>Connecting to backend service...</span>
           </div>
         ) : error ? (
@@ -110,7 +110,7 @@ export const HealthCheckWidget: React.FC = () => {
               <div className="p-3 bg-stone-50 rounded-xl border border-stone-200/80 space-y-1">
                 <span className="text-stone-500 font-medium block text-[10px]">EXECUTION MODE</span>
                 <div className="flex items-center gap-1.5 font-bold text-stone-900">
-                  <Shield className="w-4 h-4 text-orange-600 shrink-0" />
+                  <Shield className="w-4 h-4 text-[#176B52] shrink-0" />
                   <span className="capitalize">{health.mode.replace("_", " ")}</span>
                 </div>
                 <div className="text-[10px] text-stone-400">Zero Paid Services</div>
@@ -146,4 +146,3 @@ export const HealthCheckWidget: React.FC = () => {
     </Card>
   );
 };
-

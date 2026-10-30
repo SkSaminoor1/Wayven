@@ -1,4 +1,4 @@
-import { TripPlanRequest, TripPlanResponse, CorridorPreset, CostBreakdown, HotelStay, VehicleProfile } from "./types";
+import { TripPlanRequest, TripPlanResponse, TripPackagesResponse, CorridorPreset, CostBreakdown, HotelStay, VehicleProfile } from "./types";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
 
@@ -31,6 +31,23 @@ export async function planTrip(request: TripPlanRequest): Promise<TripPlanRespon
   if (!res.ok) {
     const errorData = await res.json().catch(() => ({}));
     throw new Error(errorData.detail || "Failed to calculate road-trip plan");
+  }
+
+  return res.json();
+}
+
+export async function fetchTripPackages(request: TripPlanRequest): Promise<TripPackagesResponse> {
+  const res = await fetch(`${API_BASE_URL}/trips/packages`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(request),
+  });
+
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.detail || "Failed to generate road-trip packages");
   }
 
   return res.json();

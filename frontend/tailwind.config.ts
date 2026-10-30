@@ -9,22 +9,34 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        border: "hsl(var(--border, 214 32% 91%))",
-        input: "hsl(var(--input, 214 32% 91%))",
-        ring: "hsl(var(--ring, 222 84% 5%))",
-        background: "hsl(var(--background, 0 0% 100%))",
-        foreground: "hsl(var(--foreground, 222 84% 5%))",
+        border: "hsl(var(--border, 120 12% 88%))",
+        input: "hsl(var(--input, 120 12% 88%))",
+        ring: "hsl(var(--ring, 162 65% 25%))",
+        background: "hsl(var(--background, 45 25% 97%))",
+        foreground: "hsl(var(--foreground, 137 13% 15%))",
         primary: {
-          DEFAULT: "hsl(var(--primary, 24 95% 53%))", // Warm saffron orange
+          DEFAULT: "hsl(var(--primary, 162 65% 25%))", // Forest Green #176B52
           foreground: "hsl(var(--primary-foreground, 0 0% 100%))",
         },
         secondary: {
-          DEFAULT: "hsl(var(--secondary, 210 40% 96%))",
-          foreground: "hsl(var(--secondary-foreground, 222 47% 11%))",
+          DEFAULT: "hsl(var(--secondary, 128 20% 93%))", // Soft Sage #E7F0E8
+          foreground: "hsl(var(--secondary-foreground, 175 62% 19%))", // Dark Teal #124E4A
         },
         accent: {
-          DEFAULT: "hsl(var(--accent, 142 71% 45%))", // Indian emerald green
+          DEFAULT: "hsl(var(--accent, 162 65% 25%))", // Forest Green #176B52
           foreground: "hsl(var(--accent-foreground, 0 0% 100%))",
+        },
+        brand: {
+          primary: "#176B52",
+          deep: "#104B3F",
+          teal: "#124E4A",
+          sage: "#E7F0E8",
+          surface: "#F4F8F3",
+          bg: "#FAFAF6",
+          text: "#202923",
+          muted: "#66736A",
+          border: "#DCE5DC",
+          gold: "#E8C56A",
         },
       },
       borderRadius: {
@@ -38,4 +50,3 @@ const config: Config = {
 };
 
 export default config;
-

@@ -28,12 +28,14 @@ MAJOR_INDIAN_TRANSIT_HUBS = [
     {"name": "Kurukshetra", "lat": 29.9695, "lng": 76.8783, "type": "gt_road_hub", "has_gated_stays": True, "has_fuel_hub": True},
     {"name": "Ambala", "lat": 30.3782, "lng": 76.7767, "type": "rail_road_junction", "has_gated_stays": True, "has_fuel_hub": True},
     
-    # South Corridor (NH-44, NH-275, NH-766, NH-181)
+    # South Corridor (NH-44, NH-275, NH-766, NH-181, NH-48)
     {"name": "Mysuru", "lat": 12.2958, "lng": 76.6394, "type": "royal_hub", "has_gated_stays": True, "has_fuel_hub": True},
     {"name": "Gundlupet", "lat": 11.8080, "lng": 76.6917, "type": "pre_forest_curfew_halt", "has_gated_stays": True, "has_fuel_hub": True},
     {"name": "Salem", "lat": 11.6643, "lng": 78.1460, "type": "nh44_junction", "has_gated_stays": True, "has_fuel_hub": True},
     {"name": "Tumakuru", "lat": 13.3392, "lng": 77.1017, "type": "nh48_transit", "has_gated_stays": True, "has_fuel_hub": True},
     {"name": "Chitradurga", "lat": 14.2251, "lng": 76.3980, "type": "nh48_fort_transit", "has_gated_stays": True, "has_fuel_hub": True},
+    {"name": "Davanagere", "lat": 14.4644, "lng": 75.9218, "type": "nh48_transit", "has_gated_stays": True, "has_fuel_hub": True},
+    {"name": "Hubballi / Dharwad", "lat": 15.3647, "lng": 75.1240, "type": "nh48_major_hub", "has_gated_stays": True, "has_fuel_hub": True},
     
     # North-West / Golden Triangle (NH-48, NH-19, NH-21)
     {"name": "Neemrana", "lat": 27.9888, "lng": 76.3883, "type": "heritage_highway_transit", "has_gated_stays": True, "has_fuel_hub": True},
@@ -93,12 +95,22 @@ class OvernightStopRanker:
                     over_hours = driving_time_hours - max_driving_duration_hours
                     feasibility_score = max(5.0, feasibility_score - (over_hours * 35.0))
 
-                # B. Detour Score
-                detour_score = max(0.0, 100.0 - (detour_km * 3.0))
+                # B. Detour Score: distance from the overall travel polyline / corridor
+                # Detour penalty is scaled so that on-corridor highway transit hubs are favored
+                detour_score = max(0.0, 100.0 - (detour_km * 1.5))
 
-                # C. Affordability Score
+                # C. Affordability Score: evaluate against the best fitting stay within or closest to budget
                 stays = await self.hotel_provider.search_transit_hotels(hub_loc, radius_km=40.0, vehicle_type=vehicle.category.value)
-                best_stay = stays[0] if stays else None
+                best_stay = None
+                if stays:
+                    within_budget = [s for s in stays if s.estimated_price_inr <= hotel_budget_inr]
+                    if within_budget:
+                        # pick best rated within budget
+                        best_stay = max(within_budget, key=lambda s: s.rating)
+                    else:
+                        # pick the least expensive over budget
+                        best_stay = min(stays, key=lambda s: s.estimated_price_inr)
+
                 if best_stay:
                     if best_stay.estimated_price_inr <= hotel_budget_inr:
                         affordability_score = 95.0

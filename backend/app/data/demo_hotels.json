@@ -3,7 +3,11 @@
     "id": "stay-chiplun-budget",
     "name": "Konkan Highway Lodge [DEMO]",
     "city": "Chiplun",
-    "location": { "name": "Chiplun, Maharashtra", "lat": 17.5323, "lng": 73.5177 },
+    "location": {
+      "name": "Chiplun, Maharashtra",
+      "lat": 17.5323,
+      "lng": 73.5177
+    },
     "tier": "budget",
     "rating": 3.9,
     "star_category": 2,
@@ -12,7 +16,11 @@
     "has_secured_parking": true,
     "has_ev_charging": false,
     "is_bike_friendly": true,
-    "amenities": ["Covered Bike Compound", "Hot Water", "24/7 Dhaba Adjacent"],
+    "amenities": [
+      "Covered Bike Compound",
+      "Hot Water",
+      "24/7 Dhaba Adjacent"
+    ],
     "is_demo_data": true,
     "is_verified_quote": false
   },
@@ -20,7 +28,11 @@
     "id": "stay-chiplun-riverview",
     "name": "Riverview Highway Retreat [DEMO]",
     "city": "Chiplun",
-    "location": { "name": "Chiplun, Maharashtra", "lat": 17.5323, "lng": 73.5177 },
+    "location": {
+      "name": "Chiplun, Maharashtra",
+      "lat": 17.5323,
+      "lng": 73.5177
+    },
     "tier": "midscale",
     "rating": 4.3,
     "star_category": 3,
@@ -29,7 +41,13 @@
     "has_secured_parking": true,
     "has_ev_charging": true,
     "is_bike_friendly": true,
-    "amenities": ["Gated Security", "Bike Wash Point", "Ground Floor Parking", "24/7 Restaurant", "Hot Water"],
+    "amenities": [
+      "Gated Security",
+      "Bike Wash Point",
+      "Ground Floor Parking",
+      "24/7 Restaurant",
+      "Hot Water"
+    ],
     "is_demo_data": true,
     "is_verified_quote": false
   },
@@ -37,7 +55,11 @@
     "id": "stay-chiplun-resort",
     "name": "Vashishti River Valley Resort [DEMO]",
     "city": "Chiplun",
-    "location": { "name": "Chiplun, Maharashtra", "lat": 17.5323, "lng": 73.5177 },
+    "location": {
+      "name": "Chiplun, Maharashtra",
+      "lat": 17.5323,
+      "lng": 73.5177
+    },
     "tier": "premium",
     "rating": 4.6,
     "star_category": 4,
@@ -46,7 +68,12 @@
     "has_secured_parking": true,
     "has_ev_charging": true,
     "is_bike_friendly": true,
-    "amenities": ["24hr Concierge", "Valet Gated Parking", "EV Fast Charger", "Pool & Sauna"],
+    "amenities": [
+      "24hr Concierge",
+      "Valet Gated Parking",
+      "EV Fast Charger",
+      "Pool & Sauna"
+    ],
     "is_demo_data": true,
     "is_verified_quote": false
   },
@@ -54,7 +81,11 @@
     "id": "stay-kolhapur-budget",
     "name": "Mahalaxmi Highway Residency [DEMO]",
     "city": "Kolhapur",
-    "location": { "name": "Kolhapur, Maharashtra", "lat": 16.7050, "lng": 74.2433 },
+    "location": {
+      "name": "Kolhapur, Maharashtra",
+      "lat": 16.705,
+      "lng": 74.2433
+    },
     "tier": "budget",
     "rating": 4.0,
     "star_category": 2,
@@ -63,7 +94,11 @@
     "has_secured_parking": true,
     "has_ev_charging": false,
     "is_bike_friendly": true,
-    "amenities": ["Gated Yard", "Rider Hot Water", "Early Breakfast"],
+    "amenities": [
+      "Gated Yard",
+      "Rider Hot Water",
+      "Early Breakfast"
+    ],
     "is_demo_data": true,
     "is_verified_quote": false
   },
@@ -71,7 +106,11 @@
     "id": "stay-kolhapur-sayaji",
     "name": "Hotel Pearl NH-48 Gateway [DEMO]",
     "city": "Kolhapur",
-    "location": { "name": "Kolhapur, Maharashtra", "lat": 16.7050, "lng": 74.2433 },
+    "location": {
+      "name": "Kolhapur, Maharashtra",
+      "lat": 16.705,
+      "lng": 74.2433
+    },
     "tier": "midscale",
     "rating": 4.5,
     "star_category": 4,
@@ -80,7 +119,12 @@
     "has_secured_parking": true,
     "has_ev_charging": true,
     "is_bike_friendly": true,
-    "amenities": ["Basement CCTV Parking", "Luggage Assistance", "Multi-cuisine Dhaba", "Free Wi-Fi"],
+    "amenities": [
+      "Basement CCTV Parking",
+      "Luggage Assistance",
+      "Multi-cuisine Dhaba",
+      "Free Wi-Fi"
+    ],
     "is_demo_data": true,
     "is_verified_quote": false
   },
@@ -88,7 +132,11 @@
     "id": "stay-kolhapur-grand",
     "name": "Sayaji Grand Expressway Palace [DEMO]",
     "city": "Kolhapur",
-    "location": { "name": "Kolhapur, Maharashtra", "lat": 16.7050, "lng": 74.2433 },
+    "location": {
+      "name": "Kolhapur, Maharashtra",
+      "lat": 16.705,
+      "lng": 74.2433
+    },
     "tier": "premium",
     "rating": 4.7,
     "star_category": 5,
@@ -97,7 +145,12 @@
     "has_secured_parking": true,
     "has_ev_charging": true,
     "is_bike_friendly": true,
-    "amenities": ["Dedicated Vehicle Guards", "Multi-Standard EV Plugs", "Buffet Dinner", "Spa"],
+    "amenities": [
+      "Dedicated Vehicle Guards",
+      "Multi-Standard EV Plugs",
+      "Buffet Dinner",
+      "Spa"
+    ],
     "is_demo_data": true,
     "is_verified_quote": false
   },
@@ -105,7 +158,11 @@
     "id": "stay-belagavi-transit",
     "name": "Belagavi NH-48 Express Inn [DEMO]",
     "city": "Belagavi",
-    "location": { "name": "Belagavi, Karnataka", "lat": 15.8497, "lng": 74.4977 },
+    "location": {
+      "name": "Belagavi, Karnataka",
+      "lat": 15.8497,
+      "lng": 74.4977
+    },
     "tier": "midscale",
     "rating": 4.2,
     "star_category": 3,
@@ -114,7 +171,11 @@
     "has_secured_parking": true,
     "has_ev_charging": true,
     "is_bike_friendly": true,
-    "amenities": ["Secured Parking", "24hr Kitchen", "AC Rooms"],
+    "amenities": [
+      "Secured Parking",
+      "24hr Kitchen",
+      "AC Rooms"
+    ],
     "is_demo_data": true,
     "is_verified_quote": false
   },
@@ -122,7 +183,11 @@
     "id": "stay-zirakpur-rider-den",
     "name": "Rider's Stop GT Road [DEMO]",
     "city": "Zirakpur / Chandigarh",
-    "location": { "name": "Zirakpur, Punjab", "lat": 30.6425, "lng": 76.8173 },
+    "location": {
+      "name": "Zirakpur, Punjab",
+      "lat": 30.6425,
+      "lng": 76.8173
+    },
     "tier": "budget",
     "rating": 4.0,
     "star_category": 2,
@@ -131,7 +196,11 @@
     "has_secured_parking": true,
     "has_ev_charging": false,
     "is_bike_friendly": true,
-    "amenities": ["Tool Bench", "Covered Bike Bays", "Punjabi Dhaba Adjacent"],
+    "amenities": [
+      "Tool Bench",
+      "Covered Bike Bays",
+      "Punjabi Dhaba Adjacent"
+    ],
     "is_demo_data": true,
     "is_verified_quote": false
   },
@@ -139,7 +208,11 @@
     "id": "stay-zirakpur-transit",
     "name": "The Himalayan Foothills Transit Suites [DEMO]",
     "city": "Zirakpur / Chandigarh",
-    "location": { "name": "Zirakpur, Punjab", "lat": 30.6425, "lng": 76.8173 },
+    "location": {
+      "name": "Zirakpur, Punjab",
+      "lat": 30.6425,
+      "lng": 76.8173
+    },
     "tier": "midscale",
     "rating": 4.3,
     "star_category": 3,
@@ -148,7 +221,12 @@
     "has_secured_parking": true,
     "has_ev_charging": true,
     "is_bike_friendly": true,
-    "amenities": ["24hr Check-in", "Tool Kit on Request", "Covered Bike Bays", "Power Backup"],
+    "amenities": [
+      "24hr Check-in",
+      "Tool Kit on Request",
+      "Covered Bike Bays",
+      "Power Backup"
+    ],
     "is_demo_data": true,
     "is_verified_quote": false
   },
@@ -156,7 +234,11 @@
     "id": "stay-mandi-river-breeze",
     "name": "Beas Riverside Traveler's Lodge [DEMO]",
     "city": "Mandi",
-    "location": { "name": "Mandi, Himachal Pradesh", "lat": 31.7087, "lng": 76.9320 },
+    "location": {
+      "name": "Mandi, Himachal Pradesh",
+      "lat": 31.7087,
+      "lng": 76.932
+    },
     "tier": "budget",
     "rating": 4.1,
     "star_category": 3,
@@ -165,7 +247,11 @@
     "has_secured_parking": true,
     "has_ev_charging": false,
     "is_bike_friendly": true,
-    "amenities": ["Secure Courtyard Parking", "Drying Racks for Rain Gear", "Early Rider Breakfast (6 AM)"],
+    "amenities": [
+      "Secure Courtyard Parking",
+      "Drying Racks for Rain Gear",
+      "Early Rider Breakfast (6 AM)"
+    ],
     "is_demo_data": true,
     "is_verified_quote": false
   },
@@ -173,7 +259,11 @@
     "id": "stay-mandi-valley-heights",
     "name": "Mandi Beas Valley Heights [DEMO]",
     "city": "Mandi",
-    "location": { "name": "Mandi, Himachal Pradesh", "lat": 31.7087, "lng": 76.9320 },
+    "location": {
+      "name": "Mandi, Himachal Pradesh",
+      "lat": 31.7087,
+      "lng": 76.932
+    },
     "tier": "midscale",
     "rating": 4.4,
     "star_category": 4,
@@ -182,7 +272,11 @@
     "has_secured_parking": true,
     "has_ev_charging": true,
     "is_bike_friendly": true,
-    "amenities": ["Heated Rooms", "CCTV Parking", "Mountain View Balcony"],
+    "amenities": [
+      "Heated Rooms",
+      "CCTV Parking",
+      "Mountain View Balcony"
+    ],
     "is_demo_data": true,
     "is_verified_quote": false
   },
@@ -190,7 +284,11 @@
     "id": "stay-mysuru-budget",
     "name": "Mysuru Highway Dorm & Rooms [DEMO]",
     "city": "Mysuru",
-    "location": { "name": "Mysuru, Karnataka", "lat": 12.2958, "lng": 76.6394 },
+    "location": {
+      "name": "Mysuru, Karnataka",
+      "lat": 12.2958,
+      "lng": 76.6394
+    },
     "tier": "budget",
     "rating": 4.0,
     "star_category": 2,
@@ -199,7 +297,11 @@
     "has_secured_parking": true,
     "has_ev_charging": false,
     "is_bike_friendly": true,
-    "amenities": ["Secured Parking", "Filtered Drinking Water", "Hot Showers"],
+    "amenities": [
+      "Secured Parking",
+      "Filtered Drinking Water",
+      "Hot Showers"
+    ],
     "is_demo_data": true,
     "is_verified_quote": false
   },
@@ -207,7 +309,11 @@
     "id": "stay-mysuru-regent",
     "name": "Royal Highway Residency [DEMO]",
     "city": "Mysuru",
-    "location": { "name": "Mysuru, Karnataka", "lat": 12.2958, "lng": 76.6394 },
+    "location": {
+      "name": "Mysuru, Karnataka",
+      "lat": 12.2958,
+      "lng": 76.6394
+    },
     "tier": "midscale",
     "rating": 4.4,
     "star_category": 3,
@@ -216,7 +322,12 @@
     "has_secured_parking": true,
     "has_ev_charging": true,
     "is_bike_friendly": true,
-    "amenities": ["CCTV Gated Parking", "South Indian Breakfast", "Rider Lounge", "Express Check-in"],
+    "amenities": [
+      "CCTV Gated Parking",
+      "South Indian Breakfast",
+      "Rider Lounge",
+      "Express Check-in"
+    ],
     "is_demo_data": true,
     "is_verified_quote": false
   },
@@ -224,7 +335,11 @@
     "id": "stay-mysuru-palace-view",
     "name": "Southern Heritage Grand Resort [DEMO]",
     "city": "Mysuru",
-    "location": { "name": "Mysuru, Karnataka", "lat": 12.2958, "lng": 76.6394 },
+    "location": {
+      "name": "Mysuru, Karnataka",
+      "lat": 12.2958,
+      "lng": 76.6394
+    },
     "tier": "premium",
     "rating": 4.7,
     "star_category": 5,
@@ -233,7 +348,12 @@
     "has_secured_parking": true,
     "has_ev_charging": true,
     "is_bike_friendly": true,
-    "amenities": ["Valet Parking", "High-Speed EV Chargers", "Buffet Breakfast", "Lawn Lounge"],
+    "amenities": [
+      "Valet Parking",
+      "High-Speed EV Chargers",
+      "Buffet Breakfast",
+      "Lawn Lounge"
+    ],
     "is_demo_data": true,
     "is_verified_quote": false
   },
@@ -241,7 +361,11 @@
     "id": "stay-gundlupet-safari",
     "name": "Bandipur Edge Forest Lodge [DEMO]",
     "city": "Gundlupet",
-    "location": { "name": "Gundlupet, Karnataka", "lat": 11.8080, "lng": 76.6917 },
+    "location": {
+      "name": "Gundlupet, Karnataka",
+      "lat": 11.808,
+      "lng": 76.6917
+    },
     "tier": "budget",
     "rating": 4.0,
     "star_category": 2,
@@ -250,7 +374,11 @@
     "has_secured_parking": true,
     "has_ev_charging": false,
     "is_bike_friendly": true,
-    "amenities": ["Secured Compound", "Pre-Curfew Dinner Service", "Drinking Water Refill"],
+    "amenities": [
+      "Secured Compound",
+      "Pre-Curfew Dinner Service",
+      "Drinking Water Refill"
+    ],
     "is_demo_data": true,
     "is_verified_quote": false
   },
@@ -258,7 +386,11 @@
     "id": "stay-neemrana-stop",
     "name": "Highway Oasis Express [DEMO]",
     "city": "Neemrana",
-    "location": { "name": "Neemrana, Rajasthan", "lat": 27.9888, "lng": 76.3883 },
+    "location": {
+      "name": "Neemrana, Rajasthan",
+      "lat": 27.9888,
+      "lng": 76.3883
+    },
     "tier": "midscale",
     "rating": 4.3,
     "star_category": 3,
@@ -267,7 +399,12 @@
     "has_secured_parking": true,
     "has_ev_charging": true,
     "is_bike_friendly": true,
-    "amenities": ["Wide Car Parking", "24hr Food Court", "FASTag Support", "Clean Washrooms"],
+    "amenities": [
+      "Wide Car Parking",
+      "24hr Food Court",
+      "FASTag Support",
+      "Clean Washrooms"
+    ],
     "is_demo_data": true,
     "is_verified_quote": false
   },
@@ -275,7 +412,11 @@
     "id": "stay-neemrana-heritage",
     "name": "Fort Gateway Heritage Residency [DEMO]",
     "city": "Neemrana",
-    "location": { "name": "Neemrana, Rajasthan", "lat": 27.9888, "lng": 76.3883 },
+    "location": {
+      "name": "Neemrana, Rajasthan",
+      "lat": 27.9888,
+      "lng": 76.3883
+    },
     "tier": "premium",
     "rating": 4.6,
     "star_category": 4,
@@ -284,7 +425,139 @@
     "has_secured_parking": true,
     "has_ev_charging": true,
     "is_bike_friendly": true,
-    "amenities": ["Courtyard Parking", "Rajasthani Dining", "EV Charging Point"],
+    "amenities": [
+      "Courtyard Parking",
+      "Rajasthani Dining",
+      "EV Charging Point"
+    ],
+    "is_demo_data": true,
+    "is_verified_quote": false
+  },
+  {
+    "id": "stay-chitradurga-budget",
+    "name": "Chitradurga Fort View Residency [DEMO]",
+    "city": "Chitradurga",
+    "location": {
+      "name": "Chitradurga, Karnataka",
+      "lat": 14.2251,
+      "lng": 76.398
+    },
+    "tier": "budget",
+    "rating": 4.1,
+    "star_category": 2,
+    "estimated_price_inr": 1500.0,
+    "price_label": "Demo Budget Rate / Room / Night",
+    "has_secured_parking": true,
+    "has_ev_charging": false,
+    "is_bike_friendly": true,
+    "amenities": [
+      "Gated Parking",
+      "Hot Water",
+      "Dhaba Attached"
+    ],
+    "is_demo_data": true,
+    "is_verified_quote": false
+  },
+  {
+    "id": "stay-chitradurga-midscale",
+    "name": "Windmill Valley Highway Resort [DEMO]",
+    "city": "Chitradurga",
+    "location": {
+      "name": "Chitradurga, Karnataka",
+      "lat": 14.2251,
+      "lng": 76.398
+    },
+    "tier": "midscale",
+    "rating": 4.4,
+    "star_category": 3,
+    "estimated_price_inr": 2800.0,
+    "price_label": "Demo Staging Rate / Room / Night",
+    "has_secured_parking": true,
+    "has_ev_charging": true,
+    "is_bike_friendly": true,
+    "amenities": [
+      "Secured Parking",
+      "EV Fast Charger",
+      "Multi-cuisine Restaurant",
+      "AC Rooms"
+    ],
+    "is_demo_data": true,
+    "is_verified_quote": false
+  },
+  {
+    "id": "stay-hubballi-budget",
+    "name": "Hubballi Express Transit Inn [DEMO]",
+    "city": "Hubballi / Dharwad",
+    "location": {
+      "name": "Hubballi / Dharwad, Karnataka",
+      "lat": 15.3647,
+      "lng": 75.124
+    },
+    "tier": "budget",
+    "rating": 4.0,
+    "star_category": 2,
+    "estimated_price_inr": 1600.0,
+    "price_label": "Demo Budget Rate / Room / Night",
+    "has_secured_parking": true,
+    "has_ev_charging": false,
+    "is_bike_friendly": true,
+    "amenities": [
+      "24/7 Check-in",
+      "Gated Parking",
+      "Hot Water"
+    ],
+    "is_demo_data": true,
+    "is_verified_quote": false
+  },
+  {
+    "id": "stay-hubballi-midscale",
+    "name": "Clarks Inn Airport Highway Hub [DEMO]",
+    "city": "Hubballi / Dharwad",
+    "location": {
+      "name": "Hubballi / Dharwad, Karnataka",
+      "lat": 15.3647,
+      "lng": 75.124
+    },
+    "tier": "midscale",
+    "rating": 4.5,
+    "star_category": 3,
+    "estimated_price_inr": 3200.0,
+    "price_label": "Demo Staging Rate / Room / Night",
+    "has_secured_parking": true,
+    "has_ev_charging": true,
+    "is_bike_friendly": true,
+    "amenities": [
+      "Covered Parking",
+      "EV Fast Charging",
+      "Buffet Breakfast",
+      "Fitness Center"
+    ],
+    "is_demo_data": true,
+    "is_verified_quote": false
+  },
+  {
+    "id": "stay-hubballi-premium",
+    "name": "The Gateway Heritage Hotel [DEMO]",
+    "city": "Hubballi / Dharwad",
+    "location": {
+      "name": "Hubballi / Dharwad, Karnataka",
+      "lat": 15.3647,
+      "lng": 75.124
+    },
+    "tier": "premium",
+    "rating": 4.7,
+    "star_category": 4,
+    "estimated_price_inr": 4800.0,
+    "price_label": "Demo Premium Rate / Room / Night",
+    "has_secured_parking": true,
+    "has_ev_charging": true,
+    "is_bike_friendly": true,
+    "amenities": [
+      "Valet Parking",
+      "Swimming Pool",
+      "EV Station",
+      "Spa & Wellness"
+    ],
     "is_demo_data": true,
     "is_verified_quote": false
   }

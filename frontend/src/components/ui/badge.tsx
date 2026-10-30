@@ -7,10 +7,10 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
 
 function Badge({ className, variant = "default", ...props }: BadgeProps) {
   const variantStyles = {
-    default: "bg-orange-600 text-white",
-    secondary: "bg-stone-100 text-stone-900 border border-stone-200",
+    default: "bg-[#176B52] text-white",
+    secondary: "bg-[#E7F0E8] text-[#124E4A] border border-[#DCE5DC]",
     destructive: "bg-red-50 text-red-700 border border-red-200",
-    outline: "text-stone-950 border border-stone-200",
+    outline: "text-[#202923] border border-[#DCE5DC]",
     success: "bg-emerald-50 text-emerald-800 border border-emerald-200",
     warning: "bg-amber-50 text-amber-800 border border-amber-200",
   };
@@ -18,7 +18,7 @@ function Badge({ className, variant = "default", ...props }: BadgeProps) {
   return (
     <div
       className={cn(
-        "inline-flex items-center rounded-md px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+        "inline-flex items-center rounded-md px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-[#176B52] focus:ring-offset-2",
         variantStyles[variant],
         className
       )}
@@ -28,4 +28,3 @@ function Badge({ className, variant = "default", ...props }: BadgeProps) {
 }
 
 export { Badge };
-

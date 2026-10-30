@@ -65,30 +65,30 @@ export const VehicleSelector: React.FC<VehicleSelectorProps> = ({ value, onChang
   return (
     <div className="space-y-4">
       {/* Category Toggle */}
-      <div className="grid grid-cols-2 gap-3 p-1 bg-stone-100 rounded-xl border border-stone-200">
+      <div className="grid grid-cols-2 gap-3 p-1 bg-stone-100 rounded-xl border border-[#DCE5DC]">
         <button
           type="button"
           onClick={() => handleCategoryChange("car")}
-          className={`flex items-center justify-center gap-2.5 py-3 rounded-lg font-semibold text-sm transition-all ${
+          className={`flex items-center justify-center gap-2.5 py-3 rounded-lg font-semibold text-sm transition-all cursor-pointer ${
             value.category === "car"
-              ? "bg-white text-stone-900 shadow-sm border border-stone-200"
-              : "text-stone-600 hover:text-stone-900"
+              ? "bg-white text-[#202923] shadow-sm border border-[#DCE5DC]"
+              : "text-[#66736A] hover:text-[#202923]"
           }`}
         >
-          <Car className="w-5 h-5 text-orange-600" />
+          <Car className="w-5 h-5 text-[#176B52]" />
           <span>Four Wheeler (Car / SUV)</span>
         </button>
 
         <button
           type="button"
           onClick={() => handleCategoryChange("motorcycle")}
-          className={`flex items-center justify-center gap-2.5 py-3 rounded-lg font-semibold text-sm transition-all ${
+          className={`flex items-center justify-center gap-2.5 py-3 rounded-lg font-semibold text-sm transition-all cursor-pointer ${
             value.category === "motorcycle"
-              ? "bg-white text-stone-900 shadow-sm border border-stone-200"
-              : "text-stone-600 hover:text-stone-900"
+              ? "bg-white text-[#202923] shadow-sm border border-[#DCE5DC]"
+              : "text-[#66736A] hover:text-[#202923]"
           }`}
         >
-          <Bike className="w-5 h-5 text-orange-600" />
+          <Bike className="w-5 h-5 text-[#176B52]" />
           <span>Two Wheeler (Motorcycle)</span>
         </button>
       </div>
@@ -107,8 +107,8 @@ export const VehicleSelector: React.FC<VehicleSelectorProps> = ({ value, onChang
 
       {/* Subtype Selector */}
       <div>
-        <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">
-          Vehicle Profile & Class
+        <label className="block text-xs font-bold text-[#202923] uppercase tracking-wider mb-2">
+          Vehicle Profile &amp; Class
         </label>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {value.category === "car" ? (
@@ -116,56 +116,56 @@ export const VehicleSelector: React.FC<VehicleSelectorProps> = ({ value, onChang
               <button
                 type="button"
                 onClick={() => handleSubtypeChange("suv")}
-                className={`p-2.5 rounded-lg border text-left text-xs transition-all ${
+                className={`p-2.5 rounded-lg border text-left text-xs transition-all cursor-pointer ${
                   value.subtype === "suv"
-                    ? "border-orange-500 bg-orange-50/50 font-bold text-orange-950"
-                    : "border-stone-200 hover:border-stone-300 bg-white text-stone-700"
+                    ? "border-[#176B52] bg-[#E7F0E8] font-bold text-[#104B3F]"
+                    : "border-[#DCE5DC] hover:border-stone-400 bg-white text-[#202923]"
                 }`}
               >
                 <div className="font-semibold">SUV / Crossover</div>
-                <div className="text-[10px] text-stone-500">High ground clearance for rough patches</div>
+                <div className="text-[10px] text-[#66736A]">High ground clearance for rough patches</div>
               </button>
 
               <button
                 type="button"
                 onClick={() => handleSubtypeChange("sedan")}
-                className={`p-2.5 rounded-lg border text-left text-xs transition-all ${
+                className={`p-2.5 rounded-lg border text-left text-xs transition-all cursor-pointer ${
                   value.subtype === "sedan"
-                    ? "border-orange-500 bg-orange-50/50 font-bold text-orange-950"
-                    : "border-stone-200 hover:border-stone-300 bg-white text-stone-700"
+                    ? "border-[#176B52] bg-[#E7F0E8] font-bold text-[#104B3F]"
+                    : "border-[#DCE5DC] hover:border-stone-400 bg-white text-[#202923]"
                 }`}
               >
                 <div className="font-semibold">Sedan</div>
-                <div className="text-[10px] text-stone-500">Cruising highway comfort & boot space</div>
+                <div className="text-[10px] text-[#66736A]">Cruising highway comfort &amp; boot space</div>
               </button>
 
               <button
                 type="button"
                 onClick={() => handleSubtypeChange("hatchback")}
-                className={`p-2.5 rounded-lg border text-left text-xs transition-all ${
+                className={`p-2.5 rounded-lg border text-left text-xs transition-all cursor-pointer ${
                   value.subtype === "hatchback"
-                    ? "border-orange-500 bg-orange-50/50 font-bold text-orange-950"
-                    : "border-stone-200 hover:border-stone-300 bg-white text-stone-700"
+                    ? "border-[#176B52] bg-[#E7F0E8] font-bold text-[#104B3F]"
+                    : "border-[#DCE5DC] hover:border-stone-400 bg-white text-[#202923]"
                 }`}
               >
                 <div className="font-semibold">Hatchback</div>
-                <div className="text-[10px] text-stone-500">Compact, nimble through hill towns</div>
+                <div className="text-[10px] text-[#66736A]">Compact, nimble through hill towns</div>
               </button>
 
               <button
                 type="button"
                 onClick={() => handleSubtypeChange("car_ev")}
-                className={`p-2.5 rounded-lg border text-left text-xs transition-all ${
+                className={`p-2.5 rounded-lg border text-left text-xs transition-all cursor-pointer ${
                   value.subtype === "car_ev"
-                    ? "border-orange-500 bg-orange-50/50 font-bold text-orange-950"
-                    : "border-stone-200 hover:border-stone-300 bg-white text-stone-700"
+                    ? "border-[#176B52] bg-[#E7F0E8] font-bold text-[#104B3F]"
+                    : "border-[#DCE5DC] hover:border-stone-400 bg-white text-[#202923]"
                 }`}
               >
                 <div className="font-semibold flex items-center gap-1">
                   <span>Electric (EV)</span>
-                  <Zap className="w-3 h-3 text-emerald-600" />
+                  <Zap className="w-3 h-3 text-[#176B52]" />
                 </div>
-                <div className="text-[10px] text-stone-500">Prioritize fast-chargers at food courts</div>
+                <div className="text-[10px] text-[#66736A]">Prioritize fast-chargers at food courts</div>
               </button>
             </>
           ) : (
@@ -173,53 +173,53 @@ export const VehicleSelector: React.FC<VehicleSelectorProps> = ({ value, onChang
               <button
                 type="button"
                 onClick={() => handleSubtypeChange("adventure")}
-                className={`p-2.5 rounded-lg border text-left text-xs transition-all ${
+                className={`p-2.5 rounded-lg border text-left text-xs transition-all cursor-pointer ${
                   value.subtype === "adventure"
-                    ? "border-orange-500 bg-orange-50/50 font-bold text-orange-950"
-                    : "border-stone-200 hover:border-stone-300 bg-white text-stone-700"
+                    ? "border-[#176B52] bg-[#E7F0E8] font-bold text-[#104B3F]"
+                    : "border-[#DCE5DC] hover:border-stone-400 bg-white text-[#202923]"
                 }`}
               >
                 <div className="font-semibold">Adventure (ADV)</div>
-                <div className="text-[10px] text-stone-500">Long suspension, luggage panniers</div>
+                <div className="text-[10px] text-[#66736A]">Long suspension, luggage panniers</div>
               </button>
 
               <button
                 type="button"
                 onClick={() => handleSubtypeChange("cruiser")}
-                className={`p-2.5 rounded-lg border text-left text-xs transition-all ${
+                className={`p-2.5 rounded-lg border text-left text-xs transition-all cursor-pointer ${
                   value.subtype === "cruiser"
-                    ? "border-orange-500 bg-orange-50/50 font-bold text-orange-950"
-                    : "border-stone-200 hover:border-stone-300 bg-white text-stone-700"
+                    ? "border-[#176B52] bg-[#E7F0E8] font-bold text-[#104B3F]"
+                    : "border-[#DCE5DC] hover:border-stone-400 bg-white text-[#202923]"
                 }`}
               >
                 <div className="font-semibold">Cruiser</div>
-                <div className="text-[10px] text-stone-500">Relaxed ergonomics for NH corridors</div>
+                <div className="text-[10px] text-[#66736A]">Relaxed ergonomics for NH corridors</div>
               </button>
 
               <button
                 type="button"
                 onClick={() => handleSubtypeChange("sport_tourer")}
-                className={`p-2.5 rounded-lg border text-left text-xs transition-all ${
+                className={`p-2.5 rounded-lg border text-left text-xs transition-all cursor-pointer ${
                   value.subtype === "sport_tourer"
-                    ? "border-orange-500 bg-orange-50/50 font-bold text-orange-950"
-                    : "border-stone-200 hover:border-stone-300 bg-white text-stone-700"
+                    ? "border-[#176B52] bg-[#E7F0E8] font-bold text-[#104B3F]"
+                    : "border-[#DCE5DC] hover:border-stone-400 bg-white text-[#202923]"
                 }`}
               >
                 <div className="font-semibold">Sport Tourer</div>
-                <div className="text-[10px] text-stone-500">Aerodynamic fairing for windy stretches</div>
+                <div className="text-[10px] text-[#66736A]">Aerodynamic fairing for windy stretches</div>
               </button>
 
               <button
                 type="button"
                 onClick={() => handleSubtypeChange("commuter")}
-                className={`p-2.5 rounded-lg border text-left text-xs transition-all ${
+                className={`p-2.5 rounded-lg border text-left text-xs transition-all cursor-pointer ${
                   value.subtype === "commuter"
-                    ? "border-orange-500 bg-orange-50/50 font-bold text-orange-950"
-                    : "border-stone-200 hover:border-stone-300 bg-white text-stone-700"
+                    ? "border-[#176B52] bg-[#E7F0E8] font-bold text-[#104B3F]"
+                    : "border-[#DCE5DC] hover:border-stone-400 bg-white text-[#202923]"
                 }`}
               >
                 <div className="font-semibold">Commuter (125-160cc)</div>
-                <div className="text-[10px] text-stone-500">High mileage, lower saddle distance</div>
+                <div className="text-[10px] text-[#66736A]">High mileage, lower saddle distance</div>
               </button>
             </>
           )}
@@ -227,16 +227,16 @@ export const VehicleSelector: React.FC<VehicleSelectorProps> = ({ value, onChang
       </div>
 
       {/* Fuel Economy & Tank Range Inputs */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-3 bg-stone-50 rounded-xl border border-stone-200 text-xs">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-3 bg-[#F4F8F3] rounded-xl border border-[#DCE5DC] text-xs">
         <div>
-          <label className="text-stone-600 block mb-1 font-medium flex items-center gap-1">
-            <Fuel className="w-3.5 h-3.5 text-orange-600" />
+          <label className="text-[#202923] block mb-1 font-medium flex items-center gap-1">
+            <Fuel className="w-3.5 h-3.5 text-[#176B52]" />
             <span>Fuel Type</span>
           </label>
           <select
             value={value.fuel_type}
             onChange={(e) => onChange({ ...value, fuel_type: e.target.value as FuelType })}
-            className="w-full bg-white border border-stone-300 rounded-md p-1.5 text-stone-800 font-medium"
+            className="w-full bg-white border border-[#DCE5DC] rounded-md p-1.5 text-[#202923] font-medium focus:ring-1 focus:ring-[#176B52] outline-none"
           >
             <option value="petrol">Petrol (₹104.5/L)</option>
             <option value="diesel">Diesel (₹92.5/L)</option>
@@ -245,8 +245,8 @@ export const VehicleSelector: React.FC<VehicleSelectorProps> = ({ value, onChang
         </div>
 
         <div>
-          <label className="text-stone-600 block mb-1 font-medium flex items-center gap-1">
-            <Gauge className="w-3.5 h-3.5 text-orange-600" />
+          <label className="text-[#202923] block mb-1 font-medium flex items-center gap-1">
+            <Gauge className="w-3.5 h-3.5 text-[#176B52]" />
             <span>Avg Economy ({value.fuel_type === "ev" ? "km/kWh" : "km/L"})</span>
           </label>
           <input
@@ -256,12 +256,12 @@ export const VehicleSelector: React.FC<VehicleSelectorProps> = ({ value, onChang
             step="0.5"
             value={value.mileage_kmpl}
             onChange={(e) => onChange({ ...value, mileage_kmpl: parseFloat(e.target.value) || 15.0 })}
-            className="w-full bg-white border border-stone-300 rounded-md p-1.5 text-stone-800 font-medium"
+            className="w-full bg-white border border-[#DCE5DC] rounded-md p-1.5 text-[#202923] font-medium focus:ring-1 focus:ring-[#176B52] outline-none"
           />
         </div>
 
         <div className="col-span-2 sm:col-span-1">
-          <label className="text-stone-600 block mb-1 font-medium">Safe Tank Range (km)</label>
+          <label className="text-[#202923] block mb-1 font-medium">Safe Tank Range (km)</label>
           <input
             type="number"
             min="100"
@@ -269,11 +269,10 @@ export const VehicleSelector: React.FC<VehicleSelectorProps> = ({ value, onChang
             step="10"
             value={value.tank_range_km}
             onChange={(e) => onChange({ ...value, tank_range_km: parseFloat(e.target.value) || 300.0 })}
-            className="w-full bg-white border border-stone-300 rounded-md p-1.5 text-stone-800 font-medium"
+            className="w-full bg-white border border-[#DCE5DC] rounded-md p-1.5 text-[#202923] font-medium focus:ring-1 focus:ring-[#176B52] outline-none"
           />
         </div>
       </div>
     </div>
   );
 };
-

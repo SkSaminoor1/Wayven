@@ -13,7 +13,7 @@ export default function HealthPage() {
         <Link href="/">
           <Button variant="ghost" size="sm" className="gap-1.5 text-xs">
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to WayVen Planner</span>
+            <span>Back to Wayven Planner</span>
           </Button>
         </Link>
         <span className="text-xs font-semibold text-stone-500">System Diagnostics</span>

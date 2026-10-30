@@ -8,6 +8,7 @@ from app.schemas.trip import (
     TripPlanResponse,
     TripPreviewRequest,
     TripPreviewResponse,
+    TripPackagesResponse,
     RecalculateCostRequest,
     CostBreakdown,
 )
@@ -15,6 +16,7 @@ from app.providers.route_mock import MockRouteProvider
 from app.providers.route_google import GoogleRoutesProvider
 from app.providers.hotel_mock import MockHotelProvider
 from app.engine.planner import TripPlanner
+from app.engine.package_generator import PackageGenerator
 from app.engine.cost_estimator import CostEstimator
 from app.models.trip import Trip, ItineraryDayModel, WaypointStopModel, StagingHotelModel, TripCostModel
 
@@ -34,6 +36,24 @@ def get_route_provider():
 
 def get_hotel_provider():
     return MockHotelProvider()
+
+
+@router.post(
+    "/packages",
+    response_model=TripPackagesResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Generate Up to Five Meaningful Differentiated Trip Packages",
+    description="""
+    Produces up to five customized road-trip packages (Budget, Balanced, Comfort, Scenic, Flexible)
+    using submitted preferences, real route constraints, and curated staging stays without live booking claims.
+    """,
+)
+async def generate_trip_packages(request: TripPlanRequest):
+    route_prov = get_route_provider()
+    hotel_prov = get_hotel_provider()
+    planner = TripPlanner(route_provider=route_prov, hotel_provider=hotel_prov)
+    generator = PackageGenerator(planner=planner)
+    return await generator.generate_packages(request)
 
 
 @router.post(

@@ -4,17 +4,28 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 20 14% 4%;
-    --primary: 24 95% 53%;
+    --background: 45 25% 97%;
+    --foreground: 137 13% 15%;
+    --primary: 162 65% 25%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
-    --accent: 142 71% 45%;
+    --secondary: 128 20% 93%;
+    --secondary-foreground: 175 62% 19%;
+    --accent: 162 65% 25%;
     --accent-foreground: 0 0% 100%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 24 95% 53%;
+    --border: 120 12% 88%;
+    --input: 120 12% 88%;
+    --ring: 162 65% 25%;
+
+    --brand-primary: #176B52;
+    --brand-primary-hover: #104B3F;
+    --brand-teal: #124E4A;
+    --brand-sage: #E7F0E8;
+    --brand-surface: #F4F8F3;
+    --brand-bg: #FAFAF6;
+    --brand-text: #202923;
+    --brand-text-muted: #66736A;
+    --brand-border: #DCE5DC;
+    --brand-gold: #E8C56A;
   }
 
   * {
@@ -22,7 +33,7 @@
   }
 
   body {
-    @apply bg-stone-50/50 text-stone-900 antialiased;
+    @apply bg-[#FAFAF6] text-[#202923] antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 

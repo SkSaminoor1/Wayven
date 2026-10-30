@@ -159,3 +159,32 @@ export interface CorridorPreset {
   recommended_days_bike: number;
   polyline: [number, number][];
 }
+
+export type PackageTier = 'budget' | 'balanced' | 'comfort' | 'scenic' | 'flexible';
+
+export interface TripPackage {
+  package_id: string;
+  package_tier: PackageTier;
+  title: string;
+  tagline: string;
+  description: string;
+  total_distance_km: number;
+  total_duration_hours: number;
+  total_days: number;
+  overnight_stays_count: number;
+  planned_stops_count: number;
+  cost_breakdown: CostBreakdown;
+  plan: TripPlanResponse;
+  highlights: string[];
+}
+
+export interface TripPackagesResponse {
+  packages: TripPackage[];
+  origin: GeoPoint;
+  destination: GeoPoint;
+  departure_date?: string;
+  vehicle_category: string;
+  travelers_count: number;
+  rooms_count: number;
+}
+

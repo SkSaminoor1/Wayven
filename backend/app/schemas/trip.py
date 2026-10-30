@@ -215,3 +215,38 @@ class TripPreviewResponse(BaseModel):
     packing_checklist: List[ChecklistCategory] = Field(default_factory=list)
     full_route_polyline: List[List[float]] = Field(default_factory=list)
     diagnostics: dict = Field(default_factory=dict, description="Feasibility and ranking diagnostics")
+
+
+class PackageTier(str, Enum):
+    BUDGET = "budget"
+    BALANCED = "balanced"
+    COMFORT = "comfort"
+    SCENIC = "scenic"
+    FLEXIBLE = "flexible"
+
+
+class TripPackage(BaseModel):
+    package_id: str
+    package_tier: PackageTier
+    title: str
+    tagline: str
+    description: str
+    total_distance_km: float
+    total_duration_hours: float
+    total_days: int
+    overnight_stays_count: int
+    planned_stops_count: int
+    cost_breakdown: CostBreakdown
+    plan: TripPlanResponse
+    highlights: List[str] = Field(default_factory=list)
+
+
+class TripPackagesResponse(BaseModel):
+    packages: List[TripPackage]
+    origin: GeoPoint
+    destination: GeoPoint
+    departure_date: Optional[str] = None
+    vehicle_category: str
+    travelers_count: int
+    rooms_count: int
+

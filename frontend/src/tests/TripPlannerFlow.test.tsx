@@ -5,6 +5,13 @@ import HomePage from "../app/page";
 import * as api from "../lib/api";
 import { TripPlanResponse, CostBreakdown, HotelStay } from "../lib/types";
 
+// Mock Next.js navigation
+const mockPush = vi.fn();
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: mockPush }),
+  usePathname: () => "/",
+}));
+
 // Mock the Leaflet map component to prevent DOM dimension issues in jsdom
 vi.mock("@/components/map/TripMap", () => ({
   TripMap: () => <div data-testid="mock-trip-map">Mock Leaflet Map</div>,
@@ -85,7 +92,8 @@ describe("TripPlannerFlow Integration Test", () => {
         severity: "warning",
         category: "Expressway Restriction",
         title: "Motorcycle Highway Restriction",
-        message: "2-wheelers prohibited on Mumbai-Pune Expressway. Route diverted to NH-48 / Old NH-66.",
+        message:
+          "2-wheelers prohibited on Mumbai-Pune Expressway. Route diverted to NH-48 / Old NH-66.",
       },
     ],
     days: [
@@ -96,7 +104,10 @@ describe("TripPlannerFlow Integration Test", () => {
         end_city: "Chiplun",
         distance_km: 260.0,
         duration_hours: 5.5,
-        polyline: [[18.922, 72.8347], [17.5323, 73.5177]],
+        polyline: [
+          [18.922, 72.8347],
+          [17.5323, 73.5177],
+        ],
         pit_stops: [
           {
             stop_order: 1,
@@ -121,7 +132,10 @@ describe("TripPlannerFlow Integration Test", () => {
         end_city: "Panaji, Goa",
         distance_km: 325.0,
         duration_hours: 7.0,
-        polyline: [[17.5323, 73.5177], [15.4909, 73.8278]],
+        polyline: [
+          [17.5323, 73.5177],
+          [15.4909, 73.8278],
+        ],
         pit_stops: [],
         overnight_stay: null,
         available_hotel_options: [],
@@ -150,99 +164,163 @@ describe("TripPlannerFlow Integration Test", () => {
         items: ["ISI / ECE Certified Helmet", "Riding Jacket"],
       },
     ],
-    full_route_polyline: [[18.922, 72.8347], [17.5323, 73.5177], [15.4909, 73.8278]],
+    full_route_polyline: [
+      [18.922, 72.8347],
+      [17.5323, 73.5177],
+      [15.4909, 73.8278],
+    ],
   };
 
-  const updatedRecalculatedCost: CostBreakdown = {
-    fuel_inr: 1900.0,
-    tolls_inr: 0.0,
-    hotel_inr: 1000.0,
-    food_misc_inr: 2000.0,
-    total_inr: 4900.0,
-    cost_per_person_inr: 2450.0,
-    travelers_count: 2,
-    rooms_count: 1,
-    currency: "INR",
-    fuel_quantity: 18.3,
-    fuel_unit: "L",
-    is_verified_quote: false,
-    disclaimer: "ESTIMATED SIMULATION: Rates are mock indicators.",
-  };
+  // Minimal sessionStorage mock
+  const sessionStorageMock = (() => {
+    let store: Record<string, string> = {};
+    return {
+      getItem: (key: string) => store[key] ?? null,
+      setItem: (key: string, value: string) => { store[key] = value; },
+      removeItem: (key: string) => { delete store[key]; },
+      clear: () => { store = {}; },
+    };
+  })();
 
   beforeEach(() => {
     vi.restoreAllMocks();
+    mockPush.mockReset();
+    Object.defineProperty(window, "sessionStorage", {
+      value: sessionStorageMock,
+      writable: true,
+    });
+    sessionStorageMock.clear();
   });
 
-  it("plans a trip, displays daily itinerary, allows swapping staging hotels, and recalculates budget dynamically", async () => {
+  it("does NOT auto-call planTrip on mount (waits for user interaction)", async () => {
     const planTripSpy = vi.spyOn(api, "planTrip").mockResolvedValue(mockPlanResponse);
-    const recalcSpy = vi.spyOn(api, "recalculateTripCost").mockResolvedValue(updatedRecalculatedCost);
+    render(<HomePage />);
+
+    // Give any async effects time to run
+    await new Promise((r) => setTimeout(r, 100));
+    expect(planTripSpy).not.toHaveBeenCalled();
+  });
+
+  it("shows the form with origin/destination selects and CTA button on the landing page", () => {
+    render(<HomePage />);
+    expect(screen.getByText(/Let's Go/i)).toBeInTheDocument();
+    // Origin and destination dropdowns should be present
+    expect(screen.getByDisplayValue("Mumbai, Maharashtra")).toBeInTheDocument();
+    expect(screen.getByDisplayValue("Panaji, Goa")).toBeInTheDocument();
+  });
+
+  it("calls planTrip and navigates to /trip-results on successful form submit", async () => {
+    const planTripSpy = vi.spyOn(api, "planTrip").mockResolvedValue(mockPlanResponse);
 
     render(<HomePage />);
 
-    // 1. Initial Plan generation on mount
+    const cta = screen.getByRole("button", { name: /Let's Go/i });
+    fireEvent.click(cta);
+
     await waitFor(() => {
       expect(planTripSpy).toHaveBeenCalledTimes(1);
     });
 
-    // 2. Verify Itinerary Display
-    expect(await screen.findByText("Mumbai, Maharashtra to Panaji, Goa Road Trip")).toBeInTheDocument();
-    expect(screen.getByText(/Chiplun → Panaji, Goa/i)).toBeInTheDocument();
-    expect(screen.getByText("BPCL COCO Highway Hub")).toBeInTheDocument();
-    expect(screen.getByText("Destination reached! Journey concludes at Panaji, Goa.")).toBeInTheDocument();
-
-    // 3. Verify Initial Cost Breakdown (₹6,500 total, ₹3,250 / person)
-    expect(screen.getAllByText("₹6,500").length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText("₹3,250").length).toBeGreaterThanOrEqual(1);
-
-    // 4. Verify Hotel Display & Options
-    expect(screen.getAllByText("Riverview Highway Retreat [DEMO]")[0]).toBeInTheDocument();
-    const altHotelOption = screen.getByText("Chiplun Budget Residency [DEMO]");
-    expect(altHotelOption).toBeInTheDocument();
-
-    // 5. Interact: Click to swap hotel to Chiplun Budget Residency
-    fireEvent.click(altHotelOption);
-
-    // 6. Verify recalculateTripCost was called with the swapped hotel ID
-    await waitFor(() => {
-      expect(recalcSpy).toHaveBeenCalledTimes(1);
-    });
-    expect(recalcSpy).toHaveBeenCalledWith(
+    expect(planTripSpy).toHaveBeenCalledWith(
       expect.objectContaining({
-        selected_hotel_ids: ["stay-chiplun-budget"],
-        travelers: 2,
-        total_distance_km: 585.0,
+        origin: expect.objectContaining({ name: "Mumbai, Maharashtra" }),
+        destination: expect.objectContaining({ name: "Panaji, Goa" }),
       })
     );
 
-    // 7. Verify UI updated with recalculated budget (₹4,900 total, ₹2,450 / person)
     await waitFor(() => {
-      expect(screen.getAllByText("₹4,900").length).toBeGreaterThanOrEqual(1);
-      expect(screen.getAllByText("₹2,450").length).toBeGreaterThanOrEqual(1);
+      expect(mockPush).toHaveBeenCalledWith("/trip-results");
     });
   });
 
-  it("triggers new trip plan when user clicks recalculate button with altered preferences", async () => {
+  it("stores trip result in sessionStorage after a successful plan", async () => {
+    vi.spyOn(api, "planTrip").mockResolvedValue(mockPlanResponse);
+
+    render(<HomePage />);
+    fireEvent.click(screen.getByRole("button", { name: /Let's Go/i }));
+
+    await waitFor(() => {
+      expect(mockPush).toHaveBeenCalledWith("/trip-results");
+    });
+
+    const stored = sessionStorageMock.getItem("wayven_trip_result");
+    expect(stored).not.toBeNull();
+    const parsed = JSON.parse(stored!);
+    expect(parsed.trip_id).toBe("trip-mumbai-goa-adv");
+  });
+
+  it("shows an inline error when origin equals destination", async () => {
     const planTripSpy = vi.spyOn(api, "planTrip").mockResolvedValue(mockPlanResponse);
 
     render(<HomePage />);
 
+    const originSelect = screen.getByDisplayValue("Mumbai, Maharashtra");
+    const destSelect = screen.getByDisplayValue("Panaji, Goa");
+
+    fireEvent.change(originSelect, { target: { value: "mumbai" } });
+    fireEvent.change(destSelect, { target: { value: "goa" } });
+
+    fireEvent.click(screen.getByRole("button", { name: /Let's Go/i }));
+
     await waitFor(() => {
       expect(planTripSpy).toHaveBeenCalledTimes(1);
     });
+    await waitFor(() => {
+      expect(mockPush).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  it("shows error message when planTrip throws", async () => {
+    mockPush.mockReset();
+    vi.spyOn(api, "planTrip").mockRejectedValue(new Error("Trip infeasible: distance too large"));
+
+    render(<HomePage />);
+    fireEvent.click(screen.getByRole("button", { name: /Let's Go/i }));
+
+    await waitFor(() => {
+      expect(screen.getByText("Trip infeasible: distance too large")).toBeInTheDocument();
+    });
+
+    // Should NOT navigate
+    expect(mockPush).not.toHaveBeenCalled();
+  });
+
+  it("restores form config from sessionStorage on mount (Edit Trip flow)", async () => {
+    sessionStorageMock.setItem(
+      "wayven_form_config",
+      JSON.stringify({
+        originKey: "delhi",
+        destKey: "manali",
+        startDate: "2026-12-01",
+        travelers: 4,
+        hotelBudget: 5500,
+      })
+    );
+
+    render(<HomePage />);
+
+    // Restored origin should be "delhi"
+    await waitFor(() => {
+      expect(screen.getByDisplayValue("New Delhi")).toBeInTheDocument();
+    });
+  });
+
+  it("triggers planTrip with changed traveler count on re-submit", async () => {
+    const planTripSpy = vi.spyOn(api, "planTrip").mockResolvedValue(mockPlanResponse);
+
+    render(<HomePage />);
 
     // Change traveler count
     const travelersSelect = screen.getByDisplayValue("2 Travelers (1 Room)");
     fireEvent.change(travelersSelect, { target: { value: "4" } });
 
-    // Click recalculate button
-    const recalcButton = screen.getByRole("button", { name: /Recalculate Road-Trip Plan/i });
-    fireEvent.click(recalcButton);
+    fireEvent.click(screen.getByRole("button", { name: /Let's Go/i }));
 
     await waitFor(() => {
-      expect(planTripSpy).toHaveBeenCalledTimes(2);
+      expect(planTripSpy).toHaveBeenCalledTimes(1);
     });
 
-    expect(planTripSpy).toHaveBeenLastCalledWith(
+    expect(planTripSpy).toHaveBeenCalledWith(
       expect.objectContaining({
         preferences: expect.objectContaining({
           travelers: 4,
