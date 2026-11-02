@@ -96,3 +96,4 @@ def get_tool_definition(name: str) -> ToolDefinition:
     if name not in TOOL_REGISTRY:
         raise ValueError(f"Unauthorized tool execution: '{name}' is not in the allowed server-side registry.")
     return TOOL_REGISTRY[name]
+

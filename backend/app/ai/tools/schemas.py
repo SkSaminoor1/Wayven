@@ -97,3 +97,4 @@ class ActionProposalResponse(BaseModel):
     details: Dict[str, Any]
     expires_at: datetime
     created_at: datetime
+

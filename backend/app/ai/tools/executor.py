@@ -757,3 +757,4 @@ class ToolExecutor:
                 "message": f"Successfully updated road trip pace to '{trip.travel_pace}' ({trip.total_days} days).",
             },
         )
+
